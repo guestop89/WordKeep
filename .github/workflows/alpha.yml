@@ -3,7 +3,7 @@ on:
   push:
     tags: ['v*-alpha.*']
     branches: [main]
-    paths: ['package.json']
+    paths: ['package.json', '.github/workflows/alpha.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,9 +30,7 @@ jobs:
               release/*.AppImage
           - os: windows-latest
             command: npm run dist:win
-            pattern: |
-              release/*-installer.run
-              release/*.AppImage.exe
+            pattern: release/WordKeep-*.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
