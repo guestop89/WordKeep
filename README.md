@@ -1,98 +1,87 @@
-<p align="center">
-  <img src="assets/icon.png" width="112" alt="Logo WordKeep : un renard et un cadenas">
-</p>
+<p align="center"><img src="assets/icon.png" width="100" alt="Renard et cadenas WordKeep"></p>
+<h1 align="center">WordKeep · ALPHA</h1>
+<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.2.0-alpha.1</p>
 
-<h1 align="center">WordKeep</h1>
-<p align="center"><strong>Votre vie numérique, bien gardée.</strong><br>Gestionnaire de mots de passe local pour ordinateur · ALPHA</p>
+Un gestionnaire de mots de passe pour ordinateur, en français, avec un thème sombre, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
 
-WordKeep rassemble vos identifiants, emails, mots de passe et notes dans un coffre chiffré sur votre appareil. Son interface en français sépare les comptes existants, les nouveaux comptes et les identités fictives destinées aux tests.
+![Le nouveau coffre sombre WordKeep — données fictives](docs/images/coffre.jpg)
 
-**Cette version Alpha n’a pas fait l’objet d’un audit de sécurité indépendant.** Elle peut contenir des défauts et ne garantit aucune protection absolue. Pour vos secrets critiques, privilégiez un gestionnaire reconnu et audité. Testez WordKeep avec des données fictives et conservez des sauvegardes chiffrées.
+## Une mise à jour pensée pour le quotidien
 
-<p align="center">
-  <img src="docs/images/accueil.jpg" alt="Écran d’accueil et création du coffre WordKeep" width="920">
-</p>
+- **Comptes importants**, **Comptes secondaire**, **Compte throw away** : vos catégories, dans cet ordre.
+- Logos intégrés pour 18 services courants, avec initiale pour les autres sites. Aucune requête vers un fournisseur de favicons.
+- Favoris et accès prioritaires, copie d’identifiant et de mot de passe, ouverture du site dans le navigateur système.
+- Recherche instantanée dans une catégorie ou dans tout le coffre avec **Ctrl / ⌘ + K**.
+- Interface sombre, mouvements brefs, flou de transition, liste compacte et option de réduction des animations.
+- Bilan sécurité : secrets courts, réutilisations, 2FA à renseigner et adresses de sites manquantes, avec actions directes.
+- Générateur cryptographique, sauvegardes chiffrées, restauration et changement de phrase secrète maîtresse.
+- Filigrane **@guestop89** dans l’application, y compris les fenêtres de détail.
 
-## Fonctionnalités
+![Bilan local de sécurité](docs/images/securite.jpg)
 
-- Coffre local : ajout, modification, recherche et suppression des accès.
-- Trois espaces : **Mon coffre**, **Nouveaux comptes** et **Identités de test**.
-- Générateur de mots de passe à longueur et alphabets personnalisables.
-- Chiffrement AES-256-GCM ; clé dérivée de la phrase secrète maîtresse avec PBKDF2-SHA-256 et 600 000 itérations.
-- Verrouillage manuel, après inactivité et lorsque la fenêtre perd sa visibilité.
-- Export et restauration de sauvegardes chiffrées, changement de phrase secrète maîtresse.
-- Bilan local des mots de passe courts ou réutilisés.
-- Liens vers les pages des fournisseurs pour modifier un mot de passe ou créer un véritable alias email.
+## Installation
 
-<p align="center">
-  <img src="docs/images/coffre.jpg" alt="Le coffre WordKeep et ses espaces de rangement" width="920">
-</p>
+Téléchargez les fichiers depuis les [préversions GitHub](https://github.com/guestop89/WordKeep/releases).
 
-## Installer sous Linux
+### Linux x64
 
-[Téléchargements ALPHA](https://github.com/guestop89/WordKeep/releases/tag/v0.1.0-alpha.1)
-
-Le paquet Linux recommandé pour ce PC est l’installateur **Linux x64** `WordKeep-0.1.0-alpha.1-linux-x64-installer.run`. Rendez-le exécutable puis lancez-le :
+L’installateur `.run` inclut le moteur Electron et ajoute WordKeep ALPHA au menu des applications, sans droits administrateur :
 
 ```bash
-chmod +x WordKeep-0.1.0-alpha.1-linux-x64-installer.run
-./WordKeep-0.1.0-alpha.1-linux-x64-installer.run
+chmod +x WordKeep-0.2.0-alpha.1-linux-x64-installer.run
+./WordKeep-0.2.0-alpha.1-linux-x64-installer.run
 ```
 
-Il ajoute WordKeep ALPHA au menu des applications, sans droits administrateur. Une AppImage Linux x64 est également construite. Elle nécessite FUSE 2 pour un lancement direct ; ce PC ne dispose pas de FUSE 2. Le format Windows est prévu par le workflow ; sa disponibilité dépend des pièces jointes effectivement publiées.
+Une AppImage est également proposée. Son lancement direct nécessite FUSE 2 ; privilégiez l’installateur `.run` lorsque FUSE 2 est absent.
 
-## Premiers pas
+### Windows x64
 
-1. Créez une phrase secrète maîtresse longue et unique, d’au moins 16 caractères. Conservez-la dans un endroit sûr : WordKeep ne peut pas la récupérer.
-2. Ajoutez un accès ou essayez le générateur avec des données fictives.
-3. Exportez une sauvegarde depuis **Réglages & sauvegardes**, puis conservez-la dans un emplacement distinct.
-4. Vérifiez que vous pouvez restaurer cette sauvegarde avant de dépendre du coffre.
+Utilisez l’installateur `WordKeep-0.2.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
 
-Le dossier de données de l’application est normalement **`~/.config/WordKeep`** sous Linux. Un environnement utilisant un autre répertoire de configuration peut modifier cet emplacement. Ce dossier contient aussi les données techniques du moteur d’affichage : utilisez l’export du coffre pour vos sauvegardes portables. Supprimer le dossier de données peut supprimer le coffre.
+### Mise à jour depuis 0.1
 
-## Ce que fait réellement WordKeep
+**Le coffre, son format chiffré, son origine locale et l’emplacement de stockage restent identiques.** Les anciens espaces sont renommés : Mon coffre → Comptes importants ; Nouveaux comptes → Comptes secondaire ; Identités de test → Compte throw away. Aucun compte n’est supprimé ni déplacé. Favoris et déclaration de 2FA démarrent désactivés pour les anciens enregistrements.
 
-Les secrets du coffre sont chiffrés ensemble avant leur enregistrement local. La phrase secrète maîtresse n’est pas enregistrée avec le coffre et aucune synchronisation entre appareils n’est proposée.
+L’installateur Linux remplace les fichiers de l’application par une copie préparée dans un dossier séparé et conserve la version installée précédente pour un retour arrière. Il ne lit ni ne modifie le coffre. Si WordKeep est déjà ouvert, fermez puis rouvrez l’application pour voir la mise à jour. Exportez une sauvegarde chiffrée avant toute mise à jour importante.
 
-Enregistrer un accès ne crée pas de compte chez un fournisseur. Modifier sa copie dans WordKeep ne change pas le mot de passe du compte réel : effectuez d’abord le changement sur le site officiel, puis mettez à jour le coffre. Les liens vers ces sites nécessitent une connexion Internet.
+## Vos données, sous votre contrôle
 
-Les adresses générées en **`@example.invalid`** sont fictives et ne reçoivent aucun message. Pour un alias utilisable, créez-le auprès d’un fournisseur d’alias, puis enregistrez-le dans WordKeep.
+- Chiffrement local **AES-256-GCM**, clé non exportable, IV aléatoire renouvelé à chaque enregistrement.
+- **PBKDF2-SHA-256, 600 000 itérations**, sel aléatoire de 32 octets.
+- Noms, identifiants, mots de passe, sites, notes, favoris et déclaration de 2FA sont chiffrés ensemble.
+- Aucun envoi de secrets au serveur, aucune télémétrie et aucune synchronisation cloud.
+- Seuls les réglages d’affichage non sensibles sont enregistrés séparément du coffre.
+- Le coffre se verrouille en quittant la fenêtre, après inactivité, ou avant l’ouverture d’un site.
 
-Le chiffrement ne protège pas un coffre ouvert contre un appareil compromis, une capture d’écran ou un logiciel espion. Les mots de passe copiés passent par le presse-papiers et peuvent rester dans son historique. Consultez [SECURITY.md](SECURITY.md) pour connaître les limites et le signalement des vulnérabilités.
+L’adresse d’un site doit être en HTTPS, sans identifiants intégrés ni port personnalisé. Elle s’ouvre dans le navigateur système ; aucun contenu distant n’est chargé dans le coffre. Vérifiez toujours le domaine du fournisseur.
 
-## Développement
+Le profil est normalement enregistré dans `~/.config/WordKeep` sous Linux, selon les variables de configuration du système. Supprimer ce dossier peut supprimer le coffre. Utilisez les exports chiffrés pour les sauvegardes portables. **La phrase secrète maîtresse ne peut pas être récupérée.**
 
-Prérequis : Node.js et npm compatibles avec les versions indiquées par le projet, ainsi que les dépendances système nécessaires à Electron sur votre distribution.
+La 2FA est une information déclarée par vous, sans vérification chez le fournisseur. Le bilan local ne recherche pas de fuites et ne certifie pas la sécurité d’un compte. Enregistrer ou modifier un mot de passe dans WordKeep ne change pas le compte réel. Les identités en `@example.invalid` sont fictives et ne reçoivent aucun message.
+
+## Raccourcis
+
+| Raccourci | Action |
+| --- | --- |
+| Ctrl / ⌘ + K | Rechercher dans tous les comptes |
+| Ctrl / ⌘ + N | Ajouter un compte |
+| Ctrl / ⌘ + Maj + L | Verrouiller |
+| / | Rechercher dans la catégorie |
+
+## Développement et vérifications
+
+Node.js 24 ou plus récent, npm et les dépendances système Electron sont nécessaires.
 
 ```bash
 npm ci
-npm start
 npm test
+npm start
 npm run dist:linux
+npm run dist:win
 ```
 
-- `npm start` ouvre l’application en développement.
-- `npm test` lance les tests disponibles ; leur réussite ne remplace pas un audit indépendant.
-- `npm run dist:linux` prépare les paquets Linux selon la configuration du projet. Consultez le journal de compilation pour le résultat réel.
+`dist:linux` construit l’AppImage puis l’installateur Linux à partir de `release/linux-unpacked`. La publication automatique sur GitHub est marquée **Pre-release**. Le fichier `SHA256SUMS` correspond aux téléchargements réellement publiés.
 
-Voir les [notes de version Alpha](docs/release-notes.md). Le paquet Linux local a été construit ; les tests automatisés passent. La validation visuelle porte sur l’interface locale. La validation native complète et la compatibilité entre distributions restent à effectuer.
+18 tests automatisés couvrent le chiffrement, les anciens coffres, la normalisation, les domaines trompeurs, le bilan local, les routes de fichiers et les permissions du conteneur. Leur réussite ne remplace pas un audit indépendant. Consultez [SECURITY.md](SECURITY.md) et les [notes de version](docs/release-notes.md).
 
-## Auteur
-
-WordKeep est publié par **[@guestop89](https://github.com/guestop89)**. Cette attribution figure dans l’accueil, le coffre et la fenêtre À propos.
-
-## Paquet Linux de cette ALPHA
-
-Le paquet local `WordKeep-0.1.0-alpha.1-linux-x64-install.tar.gz` contient le moteur Electron officiel 43.8.9. Il cible Linux x64 ; sa compatibilité avec toutes les distributions n’est pas validée.
-
-```bash
-tar -xzf WordKeep-0.1.0-alpha.1-linux-x64-install.tar.gz
-cd WordKeep-0.1.0-alpha.1
-./install-local.sh
-```
-
-Le raccourci **WordKeep ALPHA** est ajouté au menu des applications, sans droits administrateur. Pour lancer sans installer : `./wordkeep`. Les paquets utilisent la distribution Electron officielle. Les paquets ne sont pas signés. Les captures montrent l’interface avec des données fictives.
-
-La génération d’AppImage et d’installateur Windows est configurée dans `.github/workflows/alpha.yml`. L’AppImage Linux a été construite ; sur ce PC sans FUSE 2, utilisez l’installateur `.run`. Windows reste à valider. Le workflow publie une **préversion**, à partir d’un tag `v0.1.0-alpha.1` ou d’un déclenchement manuel.
-
-![Générateur local de mots de passe — données fictives](docs/images/generateur.jpg)
+Les pictogrammes de certains services proviennent de Simple Icons, sous CC0, avec attribution dans [assets/SIMPLE-ICONS-LICENSE.md](assets/SIMPLE-ICONS-LICENSE.md). Les autres pictogrammes sont des représentations locales simplifiées. Les marques appartiennent à leurs titulaires.

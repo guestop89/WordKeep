@@ -1,42 +1,41 @@
-# WordKeep Alpha
+# WordKeep 0.2.0-alpha.1 — ALPHA
 
-Première version de bureau expérimentale de WordKeep, avec une interface en français et un coffre conservé sur l’appareil.
+**Par [@guestop89](https://github.com/guestop89)**
 
-## Inclus
+Une refonte sombre pour retrouver ses comptes plus vite, avec des actions directes et un bilan sécurité plus utile.
 
-- Espaces pour les comptes existants, nouveaux comptes et identités de test.
-- Ajout, modification, recherche et suppression des accès.
-- Générateur cryptographique de mots de passe et d’identités fictives.
-- Chiffrement local AES-256-GCM avec dérivation PBKDF2-SHA-256.
-- Verrouillage manuel et automatique.
-- Export, restauration et changement de phrase secrète maîtresse.
-- Bilan local des mots de passe courts ou réutilisés.
-- Accès aux pages des fournisseurs pour les opérations nécessitant un compte externe.
+![Coffre WordKeep sombre](https://raw.githubusercontent.com/guestop89/WordKeep/main/docs/images/coffre.jpg)
 
-## Distribution
+## Ce qui change
 
-Les paquets réellement disponibles et leurs architectures figurent dans les pièces jointes de chaque release. Sous Linux, rendez l’AppImage exécutable avant de l’ouvrir :
+- Catégories : **Comptes importants**, **Comptes secondaire**, **Compte throw away**.
+- Thème sombre, transitions douces avec flou bref, réduction des animations et affichage compact.
+- Logos locaux, favoris et accès prioritaires ; boutons pour ouvrir un site, copier un identifiant ou copier un mot de passe.
+- Recherche globale **Ctrl / ⌘ + K**, ajout **Ctrl / ⌘ + N**, verrouillage **Ctrl / ⌘ + Maj + L**.
+- Bilan local repensé : secrets courts, réutilisations, 2FA à renseigner et sites manquants, avec filtres et accès aux comptes concernés.
+- Ouverture HTTPS dans le navigateur système après verrouillage immédiat du coffre.
+- Mot de passe affiché temporairement pendant 15 secondes dans une fiche.
+- Moteur Electron mis à jour vers **43.8.13** et attribution **@guestop89** conservée.
+
+## Installer ou mettre à jour
+
+Sur Linux x64, téléchargez `WordKeep-0.2.0-alpha.1-linux-x64-installer.run`, puis :
 
 ```bash
-chmod +x WordKeep-*.AppImage
-./WordKeep-*.AppImage
+chmod +x WordKeep-0.2.0-alpha.1-linux-x64-installer.run
+./WordKeep-0.2.0-alpha.1-linux-x64-installer.run
 ```
 
-Les instructions de compilation sont dans le [README](../README.md). Ces notes ne présument pas du succès d’une compilation ni de la publication d’un paquet donné.
+L’installateur ajoute le raccourci au menu, sans droits administrateur, et conserve la version précédente de l’application. Il ne touche pas au profil du coffre. Fermez puis rouvrez WordKeep après la mise à jour si l’application était déjà ouverte. L’AppImage nécessite FUSE 2 pour un lancement direct ; l’installateur `.run` fonctionne sans FUSE.
 
-## Limites de cette Alpha
+Un installateur Windows x64 est également prévu dans les téléchargements après compilation réussie.
 
-Cette version n’a pas fait l’objet d’un audit indépendant. Pour vos secrets critiques, privilégiez un gestionnaire reconnu et audité. Testez d’abord avec des données fictives et exportez une sauvegarde chiffrée.
+## Compatibilité et sécurité
 
-Le coffre ne se synchronise pas entre appareils. La phrase secrète maîtresse n’est pas récupérable. La perte ou la suppression des données locales sans sauvegarde entraîne une perte d’accès aux données.
+Le coffre 0.1 et ses sauvegardes restent compatibles. Les anciennes catégories sont renommées en conservant les données et les identifiants internes. Les nouveaux indicateurs Favori et 2FA commencent à faux pour les enregistrements existants.
 
-Les adresses de test en `@example.invalid` ne reçoivent pas de messages. WordKeep ne crée pas de boîte email ni de compte distant et ne change pas automatiquement les mots de passe chez les fournisseurs. Les liens correspondants ouvrent leurs services officiels.
+Chiffrement AES-256-GCM et PBKDF2-SHA-256 à 600 000 itérations inchangés. Aucun envoi de secrets, aucune requête de favicon et aucune synchronisation cloud. La 2FA est déclarée par vous ; le bilan ne vérifie ni les réglages des fournisseurs ni les fuites de données. Un mot de passe modifié ici doit aussi être changé chez le fournisseur.
 
-Consultez la [politique de sécurité](../SECURITY.md) avant toute utilisation avec des secrets réels.
+**ALPHA expérimentale, non signée et sans audit indépendant.** Utilisez d’abord des données fictives, exportez une sauvegarde chiffrée et conservez votre phrase secrète : elle ne peut pas être récupérée.
 
-
-## Attribution et état des paquets
-
-**Par [@guestop89](https://github.com/guestop89)** — watermark dans l’interface et attribution dans À propos.
-
-Le paquet local Linux x64 a été construit avec la distribution officielle Electron 43.8.9. Les 11 tests automatisés passent. Les captures utilisent des données fictives. Cette construction n’est pas signée et sa compatibilité hors de ce PC n’est pas validée. L’AppImage Linux a également été construite ; elle nécessite FUSE 2 pour un lancement direct. Sur ce PC, utilisez l’installateur `.run`. Les paquets Windows ne seront annoncés disponibles qu’après réussite de leur compilation.
+![Bilan sécurité](https://raw.githubusercontent.com/guestop89/WordKeep/main/docs/images/securite.jpg)

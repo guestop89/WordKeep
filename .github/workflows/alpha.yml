@@ -2,6 +2,8 @@ name: WordKeep ALPHA
 on:
   push:
     tags: ['v*-alpha.*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,10 +25,14 @@ jobs:
         include:
           - os: ubuntu-latest
             command: npm run dist:linux
-            pattern: release/WordKeep-*
+            pattern: |
+              release/*-installer.run
+              release/*.AppImage
           - os: windows-latest
             command: npm run dist:win
-            pattern: release/WordKeep-*.exe
+            pattern: |
+              release/*-installer.run
+              release/*.AppImage.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

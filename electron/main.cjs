@@ -21,8 +21,14 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
    try{const bytes=await readFile(path.join(__dirname,'..','dist',relative));const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};return new Response(bytes,{headers:{'Content-Type':types[path.extname(relative)]||'application/octet-stream','Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}})}catch{return new Response('Not found',{status:404})}
   });
   function createWindow(){
-   window=new BrowserWindow({width:1280,height:900,minWidth:780,minHeight:650,title:'WordKeep · ALPHA · @guestop89',icon:path.join(__dirname,'..','assets','icon.png'),backgroundColor:'#142b37',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,devTools:!app.isPackaged}});
-   window.webContents.setWindowOpenHandler(({url})=>{if(allowedExternal(url)){dialog.showMessageBox(window,{type:'question',title:'Ouvrir un site externe',message:'Ouvrir ce site dans votre navigateur ?',detail:new URL(url).origin+'\nLe coffre sera verrouillé lorsque WordKeep perd le premier plan.',buttons:['Annuler','Ouvrir'],defaultId:0,cancelId:0}).then(({response})=>{if(response===1)shell.openExternal(url).catch(()=>{})})}return {action:'deny'}});
+   window=new BrowserWindow({width:1280,height:900,minWidth:780,minHeight:650,title:'WordKeep · ALPHA · @guestop89',icon:path.join(__dirname,'..','assets','icon.png'),backgroundColor:'#0d111b',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,devTools:!app.isPackaged}});
+   window.webContents.setWindowOpenHandler(({url})=>{
+    // Open saved HTTPS destinations only in the system browser, after an explicit local click.
+    if(!window.isDestroyed() && window.webContents.isFocused() && window.webContents.getURL()==='wordkeep://app/index.html' && allowedExternal(url)) {
+     shell.openExternal(new URL(url).href).catch(()=>{});
+    }
+    return {action:'deny'};
+   });
    window.webContents.on('will-navigate',(event,url)=>{if(url!=='wordkeep://app/index.html')event.preventDefault()});
    window.webContents.on('will-attach-webview',event=>event.preventDefault());
    window.loadURL('wordkeep://app/index.html');

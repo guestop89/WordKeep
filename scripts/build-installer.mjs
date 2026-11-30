@@ -1,0 +1,30 @@
+import {mkdtemp,cp,readFile,writeFile,chmod,rm,mkdir} from 'node:fs/promises';
+import {createReadStream,createWriteStream} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {pipeline} from 'node:stream/promises';
+import {createGzip} from 'node:zlib';
+const root=path.resolve(import.meta.dirname,'..');
+const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+if(!/^\d+\.\d+\.\d+-alpha\.\d+$/.test(pkg.version))throw Error('Version ALPHA invalide.');
+const out=path.resolve(root,process.argv[2]||'release');await mkdir(out,{recursive:true});
+const temp=await mkdtemp(path.join(tmpdir(),'wordkeep-package-'));
+const folder='WordKeep-'+pkg.version,base='WordKeep-'+pkg.version+'-linux-x64';
+try{
+  const staged=path.join(temp,folder);
+  await cp(path.join(root,'release/linux-unpacked'),staged,{recursive:true});
+  for(const name of ['README.md','SECURITY.md'])await cp(path.join(root,name),path.join(staged,name));
+  await cp(path.join(root,'scripts/install-local.sh'),path.join(staged,'install-local.sh'));
+  await cp(path.join(root,'assets/icon.png'),path.join(staged,'wordkeep.png'));
+  await cp(path.join(root,'assets/SIMPLE-ICONS-LICENSE.md'),path.join(staged,'SIMPLE-ICONS-LICENSE.md'));
+  await writeFile(path.join(staged,'.wordkeep-version'),pkg.version+'\n');
+  const archive=path.join(out,base+'-install.tar.gz');
+  const tar=spawn('tar',['-C',temp,'-cf','-',folder],{stdio:['ignore','pipe','inherit']});
+  const exited=new Promise((resolve,reject)=>{tar.on('error',reject);tar.on('close',code=>code===0?resolve():reject(Error('Échec de tar : '+code)));});
+  await pipeline(tar.stdout,createGzip({level:1}),createWriteStream(archive));await exited;
+  const installer=path.join(out,base+'-installer.run');
+  const header=`#!/usr/bin/env bash\nset -euo pipefail\nwordkeep_temp="$(mktemp -d -t wordkeep-install.XXXXXXXX)"\ntrap 'rm -rf -- "$wordkeep_temp"' EXIT\nwordkeep_payload_line="$(awk '/^__WORDKEEP_PAYLOAD__$/ {print NR+1; exit}' "$0")"\ntail -n +"$wordkeep_payload_line" "$0" | tar -xz -C "$wordkeep_temp"\n"$wordkeep_temp/${folder}/install-local.sh"\nexit 0\n__WORDKEEP_PAYLOAD__\n`;
+  await writeFile(installer,header);await pipeline(createReadStream(archive),createWriteStream(installer,{flags:'a'}));await chmod(installer,0o755);
+  console.log('Installateur créé : '+installer);
+}finally{await rm(temp,{recursive:true,force:true});}

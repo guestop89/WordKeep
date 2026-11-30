@@ -1,8 +1,8 @@
 {
   "name": "wordkeep",
   "productName": "WordKeep",
-  "version": "0.1.0-alpha.1",
-  "description": "WordKeep ALPHA — Coffre local chiffré pour mots de passe et identités, par @guestop89.",
+  "version": "0.2.0-alpha.1",
+  "description": "WordKeep ALPHA — Coffre chiffré sombre, accès rapides et sécurité locale. Par @guestop89.",
   "author": "guestop89 (https://github.com/guestop89)",
   "homepage": "https://github.com/guestop89/WordKeep",
   "main": "electron/main.cjs",
@@ -10,14 +10,14 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.mjs",
-    "dist:linux": "electron-builder --linux AppImage tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never && node scripts/build-installer.mjs release",
     "dist:win": "electron-builder --win nsis --x64 --publish never",
     "prestart": "node scripts/sync-version.mjs",
     "predist:linux": "node scripts/sync-version.mjs",
     "predist:win": "node scripts/sync-version.mjs"
   },
   "devDependencies": {
-    "electron": "43.8.9",
+    "electron": "43.8.13",
     "electron-builder": "26.18.0"
   },
   "build": {
@@ -33,7 +33,8 @@
       "dist/**/*",
       "electron/**/*",
       "assets/icon.png",
-      "package.json"
+      "package.json",
+      "assets/SIMPLE-ICONS-LICENSE.md"
     ],
     "linux": {
       "category": "Utility",
