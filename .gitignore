@@ -1,0 +1,9 @@
+node_modules/
+release/
+*.log
+.env*
+*.wordkeep
+wordkeep-sauvegarde-*.json
+.DS_Store
+core
+core.*

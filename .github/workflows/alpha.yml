@@ -1,0 +1,63 @@
+name: WordKeep ALPHA
+on:
+  push:
+    tags: ['v*-alpha.*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+  build:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            command: npm run dist:linux
+            pattern: release/WordKeep-*
+          - os: windows-latest
+            command: npm run dist:win
+            pattern: release/WordKeep-*.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordKeep-${{ matrix.os }}
+          path: ${{ matrix.pattern }}
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publier la préversion ALPHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if [[ "$GITHUB_REF_TYPE" == 'tag' && "$GITHUB_REF_NAME" != "$tag" ]]; then
+            echo 'Le tag ne correspond pas à la version du paquet.' >&2
+            exit 1
+          fi
+          find release-assets -type f -name 'WordKeep-*' -exec sha256sum {} \; > release-assets/SHA256SUMS
+          gh release create "$tag" release-assets/WordKeep-* release-assets/SHA256SUMS --target "$GITHUB_SHA" --prerelease --title "WordKeep $version — ALPHA · @guestop89" --notes-file docs/release-notes.md

@@ -1,0 +1,7 @@
+'use strict';
+const ASSETS=new Set(['index.html','app.js','crypto.js','style.css','logo.svg']);
+const CSP="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+function assetPath(value){try{const u=new URL(value);if(u.protocol!=='wordkeep:'||u.hostname!=='app'||u.username||u.password||u.port||u.search)return null;const name=u.pathname==='/'?'index.html':u.pathname.slice(1);return ASSETS.has(name)?name:null}catch{return null}}
+function allowedExternal(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;if(u.pathname==='/.well-known/change-password'&&!u.search&&!u.hash)return true;return new Set(['https://app.simplelogin.io/','https://relay.firefox.com/','https://pass.proton.me/','https://myaccount.google.com/signinoptions/password','https://account.live.com/password/Change','https://github.com/guestop89','https://github.com/guestop89/WordKeep']).has(u.href)}catch{return false}}
+function allowedPermission(permission,value,mainFrame){try{const u=new URL(value);return permission==='clipboard-sanitized-write'&&mainFrame!==false&&u.protocol==='wordkeep:'&&u.hostname==='app'&&!u.port&&!u.username&&!u.password&&['','/','/index.html'].includes(u.pathname)}catch{return false}}
+module.exports={allowedExternal,assetPath,allowedPermission,CSP};
