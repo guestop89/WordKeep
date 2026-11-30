@@ -60,4 +60,8 @@ jobs:
             exit 1
           fi
           find release-assets -type f -name 'WordKeep-*' -exec sha256sum {} \; > release-assets/SHA256SUMS
-          gh release create "$tag" release-assets/WordKeep-* release-assets/SHA256SUMS --target "$GITHUB_SHA" --prerelease --title "WordKeep $version — ALPHA · @guestop89" --notes-file docs/release-notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release-assets/WordKeep-* release-assets/SHA256SUMS --clobber
+          else
+            gh release create "$tag" release-assets/WordKeep-* release-assets/SHA256SUMS --target "$GITHUB_SHA" --prerelease --title "WordKeep $version — ALPHA · @guestop89" --notes-file docs/release-notes.md
+          fi
