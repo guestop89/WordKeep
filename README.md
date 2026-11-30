@@ -30,14 +30,16 @@ WordKeep rassemble vos identifiants, emails, mots de passe et notes dans un coff
 
 ## Installer sous Linux
 
-Le paquet actuellement préparé pour ce PC est l’installateur **Linux x64** `WordKeep-0.1.0-alpha.1-linux-x64-installer.run`. Rendez-le exécutable puis lancez-le :
+[Téléchargements ALPHA](https://github.com/guestop89/WordKeep/releases/tag/v0.1.0-alpha.1)
+
+Le paquet Linux recommandé pour ce PC est l’installateur **Linux x64** `WordKeep-0.1.0-alpha.1-linux-x64-installer.run`. Rendez-le exécutable puis lancez-le :
 
 ```bash
 chmod +x WordKeep-0.1.0-alpha.1-linux-x64-installer.run
 ./WordKeep-0.1.0-alpha.1-linux-x64-installer.run
 ```
 
-Il ajoute WordKeep ALPHA au menu des applications, sans droits administrateur. Les formats AppImage et Windows sont prévus par le workflow de compilation ; leur disponibilité dépend des pièces jointes effectivement publiées.
+Il ajoute WordKeep ALPHA au menu des applications, sans droits administrateur. Une AppImage Linux x64 est également construite. Elle nécessite FUSE 2 pour un lancement direct ; ce PC ne dispose pas de FUSE 2. Le format Windows est prévu par le workflow ; sa disponibilité dépend des pièces jointes effectivement publiées.
 
 ## Premiers pas
 
@@ -81,7 +83,7 @@ WordKeep est publié par **[@guestop89](https://github.com/guestop89)**. Cette a
 
 ## Paquet Linux de cette ALPHA
 
-Le paquet local `WordKeep-0.1.0-alpha.1-linux-x64-install.tar.gz` contient un moteur Electron 43.8.9 construit par la distribution CachyOS. Il cible ce PC Linux x64 ; sa compatibilité avec d’autres distributions n’est pas validée.
+Le paquet local `WordKeep-0.1.0-alpha.1-linux-x64-install.tar.gz` contient le moteur Electron officiel 43.8.9. Il cible Linux x64 ; sa compatibilité avec toutes les distributions n’est pas validée.
 
 ```bash
 tar -xzf WordKeep-0.1.0-alpha.1-linux-x64-install.tar.gz
@@ -89,8 +91,8 @@ cd WordKeep-0.1.0-alpha.1
 ./install-local.sh
 ```
 
-Le raccourci **WordKeep ALPHA** est ajouté au menu des applications, sans droits administrateur. Pour lancer sans installer : `./wordkeep`. Les futures compilations GitHub utilisent la distribution Electron officielle. Les paquets ne sont pas signés. Les captures montrent l’interface avec des données fictives.
+Le raccourci **WordKeep ALPHA** est ajouté au menu des applications, sans droits administrateur. Pour lancer sans installer : `./wordkeep`. Les paquets utilisent la distribution Electron officielle. Les paquets ne sont pas signés. Les captures montrent l’interface avec des données fictives.
 
-La génération d’AppImage et d’installateur Windows est configurée dans `.github/workflows/alpha.yml`. Ces formats ne sont pas encore validés localement. Le workflow publie une **préversion**, à partir d’un tag `v0.1.0-alpha.1` ou d’un déclenchement manuel.
+La génération d’AppImage et d’installateur Windows est configurée dans `.github/workflows/alpha.yml`. L’AppImage Linux a été construite ; sur ce PC sans FUSE 2, utilisez l’installateur `.run`. Windows reste à valider. Le workflow publie une **préversion**, à partir d’un tag `v0.1.0-alpha.1` ou d’un déclenchement manuel.
 
 ![Générateur local de mots de passe — données fictives](docs/images/generateur.jpg)
