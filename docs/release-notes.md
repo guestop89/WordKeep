@@ -39,4 +39,4 @@ Consultez la [politique de sécurité](../SECURITY.md) avant toute utilisation a
 
 **Par [@guestop89](https://github.com/guestop89)** — watermark dans l’interface et attribution dans À propos.
 
-Le paquet local Linux x64 a été construit avec Electron 43.8.9 fourni par CachyOS. Les 11 tests automatisés passent. Les captures utilisent des données fictives. Cette construction n’est pas signée et sa compatibilité hors de ce PC n’est pas validée. AppImage et Windows ne seront annoncés disponibles qu’après réussite des compilations correspondantes.
+Le paquet local Linux x64 a été construit avec la distribution officielle Electron 43.8.9. Les 11 tests automatisés passent. Les captures utilisent des données fictives. Cette construction n’est pas signée et sa compatibilité hors de ce PC n’est pas validée. L’AppImage Linux a également été construite ; elle nécessite FUSE 2 pour un lancement direct. Sur ce PC, utilisez l’installateur `.run`. Les paquets Windows ne seront annoncés disponibles qu’après réussite de leur compilation.
