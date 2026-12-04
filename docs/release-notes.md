@@ -1,41 +1,45 @@
-# WordKeep 0.2.0-alpha.1 — ALPHA
+# WordKeep 0.3.0-alpha.1
 
-**Par [@guestop89](https://github.com/guestop89)**
+Cette version ajoute les vingt améliorations de sécurité, de gestion des comptes, de confort et d’animation.
 
-Une refonte sombre pour retrouver ses comptes plus vite, avec des actions directes et un bilan sécurité plus utile.
+## Sécurité
 
-![Coffre WordKeep sombre](https://raw.githubusercontent.com/guestop89/WordKeep/main/docs/images/coffre.jpg)
+1. Une sauvegarde se vérifie avant le remplacement du coffre. Une copie chiffrée du coffre précédent permet de revenir en arrière depuis l’accueil.
+2. Les copies expirent après 30 secondes si le presse-papiers contient toujours le texte copié par WordKeep.
+3. Le coffre se verrouille à la veille et au verrouillage de session. Sous Linux, la surveillance utilise logind lorsque les outils de session sont disponibles.
+4. La phrase maîtresse se remasque lorsque la fenêtre perd le focus et sa saisie est effacée au verrouillage système.
+5. Le workflow de publication génère des attestations de provenance et refuse de remplacer une version publiée. Les attestations seront disponibles pour les paquets produits par ce workflow.
 
-## Ce qui change
+## Utilitaire
 
-- Catégories : **Comptes importants**, **Comptes secondaire**, **Compte throw away**.
-- Thème sombre, transitions douces avec flou bref, réduction des animations et affichage compact.
-- Logos locaux, favoris et accès prioritaires ; boutons pour ouvrir un site, copier un identifiant ou copier un mot de passe.
-- Recherche globale **Ctrl / ⌘ + K**, ajout **Ctrl / ⌘ + N**, verrouillage **Ctrl / ⌘ + Maj + L**.
-- Bilan local repensé : secrets courts, réutilisations, 2FA à renseigner et sites manquants, avec filtres et accès aux comptes concernés.
-- Ouverture HTTPS dans le navigateur système après verrouillage immédiat du coffre.
-- Mot de passe affiché temporairement pendant 15 secondes dans une fiche.
-- Moteur Electron mis à jour vers **43.8.13** et attribution **@guestop89** conservée.
+1. Import CSV local avec correspondance des colonnes, aperçu et doublons décochés par défaut. Les secrets ne figurent pas dans l’aperçu.
+2. Préparation chiffrée d’un nouveau mot de passe, conservation de l’ancien et confirmation après changement chez le fournisseur.
+3. Sauvegardes automatiques après modification et déverrouillage dans un dossier choisi. Les sept dernières versions chiffrées distinctes sont conservées.
+4. Corbeille chiffrée récupérable pendant 30 jours. Les accès expirés sont retirés à la prochaine ouverture réussie. Une suppression définitive demande confirmation.
+5. Boutons pour afficher la suite dans la recherche globale et le bilan de sécurité.
 
-## Installer ou mettre à jour
+## Confort
 
-Sur Linux x64, téléchargez `WordKeep-0.2.0-alpha.1-linux-x64-installer.run`, puis :
+1. Ctrl+K conserve la fiche en cours. Fermer une fiche modifiée demande confirmation.
+2. Navigation dans les résultats avec les flèches et Entrée.
+3. Retour du focus sur le bon compte après un favori et sur le filtre choisi.
+4. Délai d’inactivité mémorisé et indication de la cause du verrouillage.
+5. Identifiant conservé sur une deuxième ligne dans les fenêtres étroites.
 
-```bash
-chmod +x WordKeep-0.2.0-alpha.1-linux-x64-installer.run
-./WordKeep-0.2.0-alpha.1-linux-x64-installer.run
-```
+## Esthétique et animations
 
-L’installateur ajoute le raccourci au menu, sans droits administrateur, et conserve la version précédente de l’application. Il ne touche pas au profil du coffre. Fermez puis rouvrez WordKeep après la mise à jour si l’application était déjà ouverte. L’AppImage nécessite FUSE 2 pour un lancement direct ; l’installateur `.run` fonctionne sans FUSE.
+1. Marqueur glissant entre catégories.
+2. Mouvement bref du renard après déverrouillage.
+3. Impulsion de l’étoile après enregistrement du favori.
+4. Confirmation visuelle locale après copie, avec état d’erreur distinct.
+5. Fondu bref lors des changements de page, sans rejouer le flou sur chaque modification.
 
-Un installateur Windows x64 est également prévu dans les téléchargements après compilation réussie.
+La réduction des mouvements système et le réglage de WordKeep s’appliquent aux effets. Le verrouillage masque immédiatement les secrets.
 
-## Compatibilité et sécurité
+## Installation et compatibilité
 
-Le coffre 0.1 et ses sauvegardes restent compatibles. Les anciennes catégories sont renommées en conservant les données et les identifiants internes. Les nouveaux indicateurs Favori et 2FA commencent à faux pour les enregistrements existants.
+L’installateur Linux ajoute WordKeep ALPHA au menu des applications et conserve la version précédente de l’application. Les coffres 0.1 et 0.2 restent lisibles. La corbeille et les mots de passe en attente sont inclus dans le coffre chiffré.
 
-Chiffrement AES-256-GCM et PBKDF2-SHA-256 à 600 000 itérations inchangés. Aucun envoi de secrets, aucune requête de favicon et aucune synchronisation cloud. La 2FA est déclarée par vous ; le bilan ne vérifie ni les réglages des fournisseurs ni les fuites de données. Un mot de passe modifié ici doit aussi être changé chez le fournisseur.
+Choisissez le dossier des sauvegardes automatiques dans « Réglages & sauvegardes ». L’historique d’un gestionnaire de presse-papiers tiers est géré par celui-ci.
 
-**ALPHA expérimentale, non signée et sans audit indépendant.** Utilisez d’abord des données fictives, exportez une sauvegarde chiffrée et conservez votre phrase secrète : elle ne peut pas être récupérée.
-
-![Bilan sécurité](https://raw.githubusercontent.com/guestop89/WordKeep/main/docs/images/securite.jpg)
+WordKeep reste une ALPHA expérimentale sans audit indépendant. L’attestation de provenance décrit la construction d’un paquet et ne constitue pas un audit de sécurité ni une signature Authenticode.

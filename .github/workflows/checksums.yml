@@ -1,40 +1,28 @@
-name: Verify published ALPHA checksums
+name: Vérifier une préversion publiée
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/checksums.yml']
-  workflow_run:
-    workflows: ['WordKeep ALPHA']
-    types: [completed]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de la préversion attestée
+        required: true
 permissions:
-  contents: write
-concurrency:
-  group: wordkeep-release-checksums
+  contents: read
+  attestations: read
 jobs:
-  checksums:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Synchronize checksums with published assets
+      - name: Vérifier les signatures de provenance et les empreintes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          SOURCE_REF: ${{ github.event.workflow_run.head_branch || '' }}
-        shell: bash
+          TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          version=$(node -p "require('./package.json').version")
-          tag="v$version"
-          if [[ "$SOURCE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]; then tag="$SOURCE_REF"; fi
-          version="${tag#v}"
-          gh api "repos/$GH_REPO/releases/tags/$tag" > release.json
-          old_name="WordKeep-$version-SHA256SUMS.txt"
-          old_id=$(jq -r --arg name "$old_name" '.assets[] | select(.name == $name) | .id' release.json)
-          if [[ -n "$old_id" ]]; then
-            gh api --method PATCH "repos/$GH_REPO/releases/assets/$old_id" -f name="WordKeep-$version-LOCAL-SHA256SUMS.txt" -f label="Empreintes de la compilation locale initiale"
-          fi
-          jq -r '.assets[] | select(.state == "uploaded") | select((.name | contains("SHA256")) | not) | ((.digest // error("Missing SHA256 digest")) | sub("^sha256:"; "")) + "  " + .name' release.json | sort -k2 > SHA256SUMS
-          test -s SHA256SUMS
-          gh release upload "$tag" SHA256SUMS --clobber
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          gh release download "$TAG" --pattern 'WordKeep-*' --pattern SHA256SUMS --dir packages
+          cd packages
+          for file in SHA256SUMS WordKeep-*; do
+            gh attestation verify "$file" --repo "$GH_REPO" --signer-workflow "$GH_REPO/.github/workflows/alpha.yml" --source-ref "refs/tags/$TAG"
+          done
+          sha256sum --strict --check SHA256SUMS

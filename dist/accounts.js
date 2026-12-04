@@ -34,6 +34,16 @@ export function normalizeRecords(value) {
         throw new Error('Sauvegarde incompatible : date de compte invalide.');
       }
     }
+    if (Object.hasOwn(record, 'deletedAt')) {
+      const time = typeof record.deletedAt === 'string' ? Date.parse(record.deletedAt) : NaN;
+      if (!Number.isFinite(time) || new Date(time).toISOString() !== record.deletedAt) {
+        throw new Error('Sauvegarde incompatible : date de corbeille invalide.');
+      }
+    }
+    if (Object.hasOwn(record, 'pendingPassword') &&
+        (typeof record.pendingPassword !== 'string' || !record.pendingPassword || record.pendingPassword.length > 1024)) {
+      throw new Error('Sauvegarde incompatible : mot de passe en attente invalide.');
+    }
     const result = { ...record, favorite: record.favorite ?? false, mfa: record.mfa ?? false };
     for (const key of OPTIONAL_STRINGS) result[key] = record[key] ?? '';
     return result;

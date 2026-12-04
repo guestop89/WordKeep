@@ -28,3 +28,73 @@
 .security-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.security-summary>div:first-child{min-width:0;flex:1}.security-score{letter-spacing:0;font-weight:400;flex-shrink:0;min-width:180px;width:180px}.security-score span{letter-spacing:0;font-weight:400;white-space:normal}.security-score .meter{display:block}.security-summary h2{line-height:1.2}
 @media(max-width:1100px){.security-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.security-score{width:160px;min-width:160px}.security-summary h2{font-size:26px}}
 @media(max-width:850px){.security-score{width:100%;min-width:0}}
+
+/* A single marker follows the current category or tool. */
+#nav { position: relative; }
+#nav button.active { box-shadow: none; }
+#nav-marker {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  opacity: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  background: var(--orange);
+}
+#nav-marker.ready {
+  opacity: 1;
+  transition: transform 165ms ease-out, width 165ms ease-out, height 165ms ease-out;
+}
+
+#view, #view.motion-in { animation: none; }
+.sidebar .brand img { transform-origin: 50% 70%; }
+.favorite-button.active .ui-icon { fill: #f3996555; }
+.search-current, .global-results .record-row:focus-within {
+  outline: 1px solid var(--orange);
+  outline-offset: -2px;
+  background: var(--orange-dim);
+}
+
+button[data-copy-feedback] { position: relative; }
+button[data-copy-feedback] .ui-icon { visibility: hidden; }
+button[data-copy-feedback]::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--green);
+  background: var(--surface-raised);
+  border-radius: inherit;
+  pointer-events: none;
+}
+button[data-copy-feedback="error"]::after { content: '!'; color: var(--red); }
+@media (max-width: 960px) {
+  .row-open, .global-results .row-open {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .row-open > .email-cell, .global-results .row-open > .email-cell {
+    display: block;
+    grid-column: 1;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .row-open > .tag { display: none; }
+  .row-open .service .row-meta { display: none; }
+  .global-results .row-open .service .row-meta { display: block; }
+  .table-head { grid-template-columns: minmax(0, 1fr) 139px; }
+  .table-head > :nth-child(2) { display: none; }
+}
+
+/* With both windows tiled, free space for the actual list of accounts. */
+@media (min-width: 761px) and (max-width: 960px) {
+  :root { --sidebar: 184px; }
+  .sidebar { padding-inline: 8px; }
+  .sidebar nav button { white-space: normal; gap: 7px; padding-inline: 8px; }
+  .sidebar nav button > .nav-icon { flex-shrink: 0; }
+  .sidebar nav em { margin-left: auto; }
+}

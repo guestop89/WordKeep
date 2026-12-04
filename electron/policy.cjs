@@ -1,5 +1,5 @@
 'use strict';
-const ASSETS = new Set(['index.html', 'app.js', 'accounts.js', 'crypto.js', 'style.css', 'logo.svg']);
+const ASSETS = new Set(['index.html', 'app.js', 'accounts.js', 'vault-tools.js', 'csv.js', 'interactions.js', 'recovery.js', 'crypto.js', 'style.css', 'logo.svg']);
 const LOGOS = new Set(['google','microsoft','outlook','proton','github','discord','steam','spotify','netflix','amazon','apple','reddit','facebook','instagram','twitch','linkedin','paypal','cloudflare']);
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
 function assetPath(value) {
