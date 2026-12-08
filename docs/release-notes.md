@@ -1,3 +1,30 @@
+# WordKeep 0.3.1-alpha.1
+
+L’interface adopte une ambiance graphite et ambre, avec des motifs de fond discrets et une mascotte animée à l’entrée du coffre.
+
+## Apparence et mouvements
+
+- Quadrillage fin à l’accueil et arcs gravés dans le fond du coffre.
+- Renard vectoriel enrichi, métal du cadenas, gravures, halo et points sur les arcs.
+- Flottement lent, mouvements d’oreilles espacés, réaction au survol et au focus, puis animation de l’anse à l’ouverture.
+- Transitions brèves des dialogues, de la navigation et des boutons. Les mouvements s’arrêtent avec la réduction système, le réglage de WordKeep ou la perte de focus. Les effets ambiants se mettent en pause après déverrouillage.
+- Surfaces, contrastes, boutons et champs harmonisés. Identifiants et actions restent accessibles dans une fenêtre étroite.
+
+## Confort
+
+- Vue concentrée mémorisée, pour masquer les statistiques et les raccourcis favoris et afficher davantage de comptes.
+- Aide aux raccourcis accessible par le bouton « ? » et le clavier.
+- Indicateur Verr. Maj sur la phrase maîtresse et boutons Voir/Masquer avec libellés accessibles.
+- Retours de chargement pendant l’ouverture et l’enregistrement.
+- Notifications refermables et erreurs visuellement distinctes.
+- Le lien de récupération du coffre précédent apparaît lorsqu’une copie est disponible.
+
+## Validation
+
+27 tests automatisés, parcours Electron avec coffres fictifs, vérification visuelle de l’accueil et du coffre aux formats 1280 × 900 et 800 × 720, réduction dynamique des mouvements et contrôle du verrouillage immédiat.
+
+---
+
 # WordKeep 0.3.0-alpha.1
 
 Cette version ajoute les vingt améliorations de sécurité, de gestion des comptes, de confort et d’animation.

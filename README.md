@@ -1,12 +1,16 @@
 <p align="center"><img src="assets/icon.png" width="100" alt="Renard et cadenas WordKeep"></p>
 <h1 align="center">WordKeep · ALPHA</h1>
-<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.3.0-alpha.1</p>
+<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.3.1-alpha.1</p>
 
 Un gestionnaire de mots de passe pour ordinateur, en français, avec un thème sombre, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
 
 ![Le nouveau coffre sombre WordKeep — données fictives](docs/images/coffre.jpg)
 
 ## Une mise à jour pensée pour le quotidien
+
+- Ambiance graphite et ambre, motifs de fond discrets et renard animé à l’entrée.
+- Vue concentrée, aide clavier, indicateur Verr. Maj et retours de chargement.
+
 
 - Import CSV avec aperçu, corbeille chiffrée pendant 30 jours et changement de mot de passe en deux étapes.
 - Sauvegardes automatiques dans un dossier choisi, avec sept versions distinctes et récupération du coffre avant restauration.
@@ -32,15 +36,15 @@ Téléchargez les fichiers depuis les [préversions GitHub](https://github.com/g
 L’installateur `.run` inclut le moteur Electron et ajoute WordKeep ALPHA au menu des applications, sans droits administrateur :
 
 ```bash
-chmod +x WordKeep-0.3.0-alpha.1-linux-x64-installer.run
-./WordKeep-0.3.0-alpha.1-linux-x64-installer.run
+chmod +x WordKeep-0.3.1-alpha.1-linux-x64-installer.run
+./WordKeep-0.3.1-alpha.1-linux-x64-installer.run
 ```
 
 Une AppImage est également proposée. Son lancement direct nécessite FUSE 2 ; privilégiez l’installateur `.run` lorsque FUSE 2 est absent.
 
 ### Windows x64
 
-Utilisez l’installateur `WordKeep-0.3.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
+Utilisez l’installateur `WordKeep-0.3.1-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
 
 ### Mise à jour depuis 0.1
 

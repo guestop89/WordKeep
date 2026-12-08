@@ -1,0 +1,269 @@
+/* Graphite surfaces, amber hardware and a fine engraved dial. */
+:root {
+  --bg: #121316;
+  --surface: #1b1c20;
+  --surface-raised: #24252a;
+  --navy: #151619;
+  --ink: #f2efeb;
+  --muted: #b6b3b0;
+  --faint: #969491;
+  --orange: #f2a271;
+  --orange-hover: #ffba8d;
+  --line: #ffffff15;
+  --green: #9bd5b9;
+  --panel-edge: inset 0 1px 0 #ffffff06, 0 9px 24px #07080a24;
+}
+
+body { background-color: var(--bg); }
+
+.gate {
+  background:
+    radial-gradient(ellipse at 92% 10%, #292320 0%, transparent 46%),
+    #171719;
+}
+.welcome {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 16% 35%, #40302a55, transparent 62%),
+    linear-gradient(147deg, #242124 2%, #1b1c21 57%, #17181b 100%);
+}
+.welcome::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, #f8c39612 1px, transparent 1px),
+    linear-gradient(#f8c39612 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(130deg, #000b 0%, #0003 28%, transparent 50%, #0007 100%);
+}
+.welcome h1 { color: #fbf3eb; }
+.welcome h1 > span { color: #b9a799; }
+.welcome-copy > p,
+.welcome-note p,
+.gate-form > p { color: var(--muted); }
+.gate-form .subtle,
+.welcome small { color: var(--faint); }
+.gate-form .notice {
+  background: #d3a58008;
+  border-color: #b68b6933;
+  color: #cac0b7;
+}
+.gate-form h2 { letter-spacing: -.035em; }
+
+#app main {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 100% -180px,
+      transparent 258px, #d29e791b 259px, transparent 260px,
+      transparent 273px, #d29e7910 274px, transparent 275px,
+      transparent 326px, #d29e7914 327px, transparent 328px,
+      transparent 370px, #d29e790c 371px, transparent 372px),
+    radial-gradient(ellipse 75% 335px at 90% 0%, #69483526, transparent 85%),
+    var(--bg);
+}
+.sidebar {
+  background:
+    linear-gradient(170deg, #2c262326 0%, transparent 32%),
+    var(--navy);
+  border-color: #f8dbc017;
+}
+.sidebar .brand b { letter-spacing: -.04em; }
+#app main > header { background: #18181ae0; }
+.command-search,
+input:not([type="range"], [type="checkbox"], [type="file"]),
+textarea,
+select {
+  background-color: #16171a;
+  border-color: #404044;
+  color: var(--ink);
+}
+input::placeholder, textarea::placeholder { color: #99989b; }
+#nav button.active {
+  color: #ffd2b2;
+  background: linear-gradient(95deg, #bb74442d, #bb74440a);
+  border-color: #e8ad7b38;
+}
+#nav button.active .nav-icon { color: #ffb985; }
+#nav button.active em { background: #e9ad7e1b; color: #f4bf95; }
+.nav-label,
+.brand b > span { color: #a39b95; }
+.eyebrow { color: #cbb09b; }
+.page-heading h1,
+.security-summary h2 { letter-spacing: -.042em; }
+.page-heading p, .panel-subtitle, .panel-body > p { color: var(--muted); }
+
+.panel, .stat-card, .security-summary, .security-item, .quick-card, dialog {
+  background: linear-gradient(152deg, #202126, #1a1b1e 74%);
+  border-color: var(--line);
+  box-shadow: var(--panel-edge);
+}
+.panel-head {
+  background: linear-gradient(100deg, #ffffff03, transparent 65%);
+}
+.stat-card strong, .security-score strong, .security-item strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+}
+.stat-card .stat-label { color: #d1cbc5; }
+.stat-card small, .security-item small, .row-meta { color: #aaa5a1; }
+.stat-icon,
+.stat-card:nth-child(2) .stat-icon,
+.stat-card:nth-child(3) .stat-icon {
+  border-radius: 11px;
+}
+.table-head {
+  background: #151619;
+  color: #aba7a2;
+  letter-spacing: .085em;
+}
+.quick-card, .record-row, .search-result {
+  transition: background-color 140ms, border-color 140ms;
+}
+.quick-card:hover, .record-row:hover, .search-result:hover {
+  border-color: #e3b18a38;
+  background-color: #272627;
+}
+.quick-card:hover {
+  background: #292728;
+  transform: none;
+}
+.record-row:focus-within { background-color: #302925; }
+.search-current, .global-results .record-row:focus-within {
+  outline-color: #e5ab7d;
+  background-color: #302925;
+}
+
+.primary {
+  background: linear-gradient(#fac098, #efa16d);
+  border: 1px solid #ffc69c;
+  box-shadow: inset 0 1px 0 #ffffff47, 0 2px 6px #0003;
+  color: #2a1c13;
+}
+.primary:hover { background: linear-gradient(#ffd1ac, #f5ad7b); }
+.secondary, .icon-button, .filter-chip { background-color: #232428; }
+.filter-chip.active, .security-item.active {
+  background: #312821;
+  border-color: #d9a78068;
+  color: #f5c29d;
+}
+.primary:active:not(:disabled), .secondary:active:not(:disabled) {
+  box-shadow: inset 0 1px 3px #0004;
+}
+button:focus-visible, a:focus-visible {
+  outline-color: #ffc499;
+  outline-offset: 3px;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  border-color: #f2ab78;
+  box-shadow: 0 0 0 3px #eea97624;
+}
+
+.empty { background: radial-gradient(ellipse 205px 110px at 50% 34%, #b0784e0e, transparent); }
+.empty .empty-icon {
+  color: #f6b27e;
+  background: linear-gradient(145deg, #3b2e26, #242124);
+  border-color: #bd916636;
+  box-shadow: inset 0 1px 0 #f7ceac11, 0 0 0 5px #c08b5d08;
+}
+.empty p { color: var(--muted); }
+.generated {
+  background: #141518;
+  color: #f2c39f;
+  border: 1px solid #655143;
+  box-shadow: inset 3px 0 0 #b27b53;
+  font-variant-ligatures: none;
+  user-select: all;
+}
+dialog {
+  border-color: #494447;
+  box-shadow: inset 0 1px 0 #fff1, 0 22px 65px #0008;
+}
+dialog::backdrop {
+  background: #08090bd9;
+  backdrop-filter: none;
+}
+#toast, .watermark {
+  background-color: #202023;
+  border-color: #47403c;
+}
+.watermark, .watermark > span { color: #aca49e; }
+
+@media (max-width: 760px) {
+  #app main { background-size: auto; }
+  .welcome::before { background-size: 32px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary:active, .secondary:active { transform: none; }
+}
+[data-motion="off"] .primary:active,
+[data-motion="off"] .secondary:active { transform: none; }
+
+#gate[data-phase="working"] #unlock-submit { opacity: .88; cursor: progress; }
+#gate[data-phase="error"] #master { border-color: #cb8c80; }
+#caps-warning { color: #e8bb82; font-size: .86rem; line-height: 1.45; }
+.button-spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: wordkeep-busy 720ms linear infinite;
+}
+@keyframes wordkeep-busy { to { transform: rotate(1turn); } }
+.help-button, .toast-dismiss {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 34px;
+  min-height: 34px;
+  border: 1px solid #fff2;
+  border-radius: 9px;
+  background: #222226;
+  color: #d7d0ca;
+}
+.help-button:hover, .toast-dismiss:hover {
+  background: #323034;
+  border-color: #bd9d8555;
+  color: #ffe4d0;
+}
+.shortcut-help { width: min(460px, calc(100vw - 32px)); }
+.shortcut-help .shortcut-row { align-items: center; gap: 16px; }
+.shortcut-help .kbd, .shortcut-help kbd {
+  color: #e2d9d1;
+  background: #282629;
+  border-color: #514a46;
+}
+#toast[data-tone="error"] { border-color: #af7567; }
+#toast[data-tone="error"] > .ui-icon { color: #efb4a9; }
+#toast[data-tone="success"] { border-color: #526e60; }
+#toast .toast-dismiss { margin-left: auto; }
+#toast .toast-dismiss .ui-icon { width: 14px; height: 14px; color: inherit; }
+[data-ambient="paused"] #gate .button-spinner { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .button-spinner { animation: none; }
+}
+[data-motion="off"] .button-spinner { animation: none; }
+
+/* The restore and recovery links can wrap independently in a narrow gate. */
+#gate-import { margin-inline-end: 1.25rem; }
+.gate-form > .text-button { padding-block: 9px; }
+.gate-form .notice { margin-top: 9px; }
+.panel > .panel-head + .filter-chips {
+  gap: 7px;
+  margin: 0;
+  padding: 12px clamp(14px, 2vw, 23px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* A quiet view leaves room for accounts on a small laptop display. */
+[data-overview="hidden"] #view > .cards,
+[data-overview="hidden"] #view > .favorite-strip { display: none; }
+.focus-toggle { margin-left: auto; }
+@media (max-width: 760px) { .focus-toggle { margin-left: 0; } }

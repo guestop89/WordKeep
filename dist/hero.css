@@ -1,0 +1,67 @@
+.hero-emblem {
+  isolation: isolate;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(100%, 400px);
+  max-width: none;
+  height: clamp(196px, 30vh, 286px);
+  margin: 8px auto 16px;
+  pointer-events: auto;
+}
+.hero-emblem::before { content: none; }
+.hero-insignia { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: visible; }
+.hero-fox,
+.fox-head,
+.fox-ear-left,
+.fox-ear-right,
+.fox-shackle,
+.fox-keyhole,
+.ear-inlay-left,
+.ear-inlay-right,
+.shackle-metal {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+}
+.fox-ear-left, .ear-inlay-left { transform-origin: 70% 90%; }
+.fox-ear-right, .ear-inlay-right { transform-origin: 30% 90%; }
+.fox-shackle, .shackle-metal { transform-origin: 50% 100%; }
+.hero-fox { animation: insignia-float 8s ease-in-out infinite; }
+.ear-inlay-left { animation: insignia-listen-left 19s ease-in-out infinite; }
+.ear-inlay-right { animation: insignia-listen-right 19s ease-in-out infinite; }
+.insignia-orbit {
+  transform-origin: 180px 114px;
+  animation: insignia-turn 17s ease-in-out infinite alternate;
+}
+.shackle-metal { animation: insignia-settle 16s ease-in-out infinite; }
+@keyframes insignia-float {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-2.2px); }
+}
+@keyframes insignia-listen-left {
+  0%, 64%, 71%, 100% { transform: rotate(0); }
+  67% { transform: rotate(-4deg); }
+}
+@keyframes insignia-listen-right {
+  0%, 67%, 74%, 100% { transform: rotate(0); }
+  70% { transform: rotate(3deg); }
+}
+@keyframes insignia-turn {
+  from { transform: rotate(-6deg); opacity: .63; }
+  to { transform: rotate(8deg); opacity: .87; }
+}
+@keyframes insignia-settle {
+  0%, 33%, 43%, 100% { transform: translateY(0); }
+  38% { transform: translateY(-.8px); }
+}
+[data-ambient="paused"] .hero-emblem *,
+.hero-emblem[data-ambient="paused"] *,
+#gate[hidden] .hero-emblem * { animation-play-state: paused; }
+[data-motion="off"] .hero-emblem * { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-emblem * { animation: none; transition: none; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .hero-emblem { width: min(100%, 318px); height: clamp(165px, 25vh, 210px); }
+}
+@media (max-width: 760px) {
+  .hero-emblem { display: none; }
+}

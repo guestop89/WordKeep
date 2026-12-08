@@ -4,23 +4,79 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><meta name="description" content="WordKeep, votre coffre local chiffré pour vos mots de passe et identités.">
-<title>WordKeep · ALPHA · @guestop89</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+<title>WordKeep · ALPHA · @guestop89</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ambience.css"><link rel="stylesheet" href="hero.css"><script type="module" src="app.js"></script>
 </head>
 <body>
 <div id="gate" class="gate">
 <section class="welcome">
 <div class="brand"><img src="logo.svg" alt="Renard et cadenas WordKeep"><b>WordKeep<span>VOTRE COFFRE PERSONNEL</span></b><span class="alpha-badge">ALPHA</span></div>
-<div class="welcome-copy"><span class="eyebrow">VOTRE VIE NUMÉRIQUE, BIEN GARDÉE</span><h1>Gardez vos secrets.<br><span>Gardez le contrôle.</span></h1><p>Un espace calme pour vos comptes.<br>Un coffre local pour ce qui compte.</p><div class="hero-emblem"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img class="hero-logo" src="logo.svg" alt="Le renard WordKeep protège votre coffre"></div><div class="welcome-note"><span class="note-icon">◇</span><div><b>Chiffré ici. Conservé ici.</b><p>AES-256-GCM · Aucun secret transmis à un serveur.</p></div></div></div>
-<small>WORDKEEP 0.3.0-alpha.1 <span>CONÇU PAR @GUESTOP89</span></small>
+<div class="welcome-copy"><span class="eyebrow">VOTRE VIE NUMÉRIQUE, BIEN GARDÉE</span><h1>Gardez vos secrets.<br><span>Gardez le contrôle.</span></h1><p>Un espace calme pour vos comptes.<br>Un coffre local pour ce qui compte.</p><div class="hero-emblem">
+  <svg class="hero-insignia" viewBox="0 0 360 236" role="img" aria-labelledby="insignia-title">
+    <title id="insignia-title">Le renard de WordKeep protège le coffre</title>
+    <defs>
+      <linearGradient id="wk-copper" x1="0" y1="0" x2=".28" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#ffbf82"/><stop offset=".46" stop-color="#ef8a51"/><stop offset="1" stop-color="#bc583d"/>
+      </linearGradient>
+      <linearGradient id="wk-steel" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#38505a"/><stop offset=".46" stop-color="#203642"/><stop offset="1" stop-color="#11232e"/>
+      </linearGradient>
+      <radialGradient id="wk-aura">
+        <stop stop-color="#e99060" stop-opacity=".13"/><stop offset=".66" stop-color="#e99060" stop-opacity=".045"/><stop offset="1" stop-color="#e99060" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="wk-shadow">
+        <stop stop-color="#05080e" stop-opacity=".6"/><stop offset="1" stop-color="#05080e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="180" cy="117" rx="157" ry="115" fill="url(#wk-aura)"/>
+    <g fill="none" stroke="#f0bd8b" stroke-width=".8">
+      <circle cx="180" cy="114" r="96" opacity=".14"/>
+      <path d="M75 132a107 107 0 0 1 98-124M284 92a107 107 0 0 1-14 80" opacity=".23"/>
+      <path d="M86 147a100 100 0 0 0 48 56M220 25a98 98 0 0 1 39 31" opacity=".14"/>
+      <path d="M80 114h6m188 0h6M180 14v6m-69 25 4 4m133-4-4 4" opacity=".42"/>
+      <path d="M44 114h19m234 0h19" opacity=".15"/>
+    </g>
+    <g class="insignia-orbit" fill="#edb482">
+      <circle cx="103" cy="57" r="2"/><circle cx="103" cy="57" r="5" opacity=".1"/>
+      <circle cx="269" cy="150" r="1.6"/><circle cx="269" cy="150" r="4" opacity=".1"/>
+    </g>
+    <g fill="none" stroke="#d4ae92" stroke-linecap="round">
+      <path d="M110 209q70 12 140 0" opacity=".22"/><path d="M125 213q55 8 110 0" opacity=".1"/>
+    </g>
+    <ellipse cx="180" cy="205" rx="62" ry="8" fill="url(#wk-shadow)"/>
+    <g transform="translate(90 20) scale(1.5)">
+      <g class="hero-fox">
+        <g class="fox-head">
+          <path d="M17 13 46 29Q60 24 74 29L103 13 98 70Q88 96 60 108 32 96 22 70Z" fill="url(#wk-copper)" stroke="#ffbb85" stroke-width=".7" stroke-linejoin="round"/>
+          <g class="fox-ear-left"><g class="ear-inlay-left"><path d="m25 24 18 17-17 12Z" fill="#723d34"/><path d="m28 30 10 10-10 7" fill="none" stroke="#cb7e5d" stroke-width="1"/></g></g>
+          <g class="fox-ear-right"><g class="ear-inlay-right"><path d="M95 24 77 41l17 12Z" fill="#723d34"/><path d="m92 30-10 10 10 7" fill="none" stroke="#cb7e5d" stroke-width="1"/></g></g>
+          <path d="M23 52 34 47m-10 9 8-3m65-1-11-5m10 9-8-3" stroke="#bd6849" stroke-width="1" fill="none" opacity=".7"/>
+          <g class="fox-cheek">
+            <path d="M24 62 47 71 60 93 73 71 96 62Q91 88 60 104 29 88 24 62" fill="#ffead2"/>
+            <path d="m27 67 11 8-5-.8m60-7.2-11 8 5-.8" stroke="#bc7757" stroke-width=".8" fill="none"/>
+          </g>
+          <g class="fox-shackle"><g class="shackle-metal">
+            <path d="M43 60V49a17 17 0 0 1 34 0v11" fill="none" stroke="#182d37" stroke-width="10"/>
+            <path d="M40 53v-4a20 20 0 0 1 39-6" fill="none" stroke="#738589" stroke-width="1.1" stroke-linecap="round"/>
+          </g></g>
+          <rect x="32" y="55" width="56" height="42" rx="11" fill="url(#wk-steel)" stroke="#fff0de" stroke-width="2"/>
+          <rect x="35.5" y="58.5" width="49" height="35" rx="8" fill="none" stroke="#a9b5b4" stroke-opacity=".22" stroke-width=".7"/>
+          <g fill="none" stroke="#e1ae78" stroke-width=".75" stroke-linecap="round" opacity=".55"><path d="M40 66v-2h3m37 22v2h-3M40 84h3m34-17h3"/></g>
+          <g class="fox-keyhole" fill="#f3bf80" stroke-linecap="round"><circle cx="60" cy="73" r="5"/><path d="M60 75v9" stroke="#f3bf80" stroke-width="5"/></g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div><div class="welcome-note"><span class="note-icon">◇</span><div><b>Chiffré ici. Conservé ici.</b><p>AES-256-GCM · Aucun secret transmis à un serveur.</p></div></div></div>
+<small>WORDKEEP 0.3.1-alpha.1 <span>CONÇU PAR @GUESTOP89</span></small>
 </section>
 <section class="gate-form"><div class="local-badge"><span class="local-dot"></span> COFFRE LOCAL CHIFFRÉ</div><h2 id="gate-title">Bienvenue chez vous.</h2><p id="gate-description">Créez votre coffre avec une phrase secrète que vous seul connaissez.</p>
 <form id="unlock-form"><label for="master">Phrase secrète maîtresse</label><div class="input-action"><input id="master" type="password" autocomplete="new-password" minlength="16" maxlength="1024" required placeholder="Au moins 16 caractères"><button type="button" id="show-master" aria-label="Afficher la phrase secrète">Voir</button></div><div id="confirm-row"><label for="confirm-master">Confirmez votre phrase secrète</label><input id="confirm-master" type="password" autocomplete="new-password" maxlength="1024" placeholder="Une seconde fois, pour être sûr"><p class="hint">Choisissez une longue phrase unique. En cas d’oubli, aucune récupération n’est possible.</p></div><p id="gate-error" class="error" role="alert"></p><button class="primary full" id="unlock-submit">Créer mon coffre</button></form>
 <button id="gate-import" class="text-button">Restaurer une sauvegarde chiffrée</button><div class="notice">Vos données restent sur cet appareil. Exportez une sauvegarde chiffrée pour les conserver ailleurs. Effacer les données de l’application efface aussi le coffre.</div><p class="subtle">Version Alpha sans audit indépendant. Pour des secrets critiques, privilégiez un gestionnaire reconnu et audité.</p></section>
 </div>
 <div id="app" hidden>
-<aside class="sidebar"><div class="brand"><img src="logo.svg" alt=""><b>WordKeep<span>COFFRE PERSONNEL · ALPHA</span></b></div><div class="nav-label">VOS COMPTES</div><nav id="nav" aria-label="Navigation principale"><i id="nav-marker" aria-hidden="true"></i><button data-view="vault" class="active"><span class="nav-icon" aria-hidden="true">▣</span><span>Comptes importants</span><em id="count-vault">0</em></button><button data-view="real"><span class="nav-icon" aria-hidden="true">▤</span><span>Comptes secondaires</span><em id="count-real">0</em></button><button data-view="test"><span class="nav-icon" aria-hidden="true">◈</span><span>Comptes jetables</span><em id="count-test">0</em></button><div class="nav-label">BOÎTE À OUTILS</div><button data-view="generator"><span class="nav-icon" aria-hidden="true">✳</span><span>Générateur</span></button><button data-view="security"><span class="nav-icon" aria-hidden="true">◇</span><span>Bilan de sécurité</span></button><button data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Réglages & sauvegardes</span></button></nav><div class="sidebar-bottom"><div class="local-info"><span class="local-dot"></span><b>Vos secrets restent ici</b><p>Chiffrés sur cet appareil.<br>Sous votre contrôle.</p></div><button id="lock" class="lock-button"><span aria-hidden="true">▣</span> Verrouiller le coffre <span class="kbd">Ctrl ⇧ L</span></button><div class="sidebar-version">v0.3.0-alpha.1</div></div></aside>
+<aside class="sidebar"><div class="brand"><img src="logo.svg" alt=""><b>WordKeep<span>COFFRE PERSONNEL · ALPHA</span></b></div><div class="nav-label">VOS COMPTES</div><nav id="nav" aria-label="Navigation principale"><i id="nav-marker" aria-hidden="true"></i><button data-view="vault" class="active"><span class="nav-icon" aria-hidden="true">▣</span><span>Comptes importants</span><em id="count-vault">0</em></button><button data-view="real"><span class="nav-icon" aria-hidden="true">▤</span><span>Comptes secondaires</span><em id="count-real">0</em></button><button data-view="test"><span class="nav-icon" aria-hidden="true">◈</span><span>Comptes jetables</span><em id="count-test">0</em></button><div class="nav-label">BOÎTE À OUTILS</div><button data-view="generator"><span class="nav-icon" aria-hidden="true">✳</span><span>Générateur</span></button><button data-view="security"><span class="nav-icon" aria-hidden="true">◇</span><span>Bilan de sécurité</span></button><button data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Réglages & sauvegardes</span></button></nav><div class="sidebar-bottom"><div class="local-info"><span class="local-dot"></span><b>Vos secrets restent ici</b><p>Chiffrés sur cet appareil.<br>Sous votre contrôle.</p></div><button id="lock" class="lock-button"><span aria-hidden="true">▣</span> Verrouiller le coffre <span class="kbd">Ctrl ⇧ L</span></button><div class="sidebar-version">v0.3.1-alpha.1</div></div></aside>
 <main><header><div class="breadcrumb">Espace personnel <span class="header-slash">/</span> <b id="breadcrumb">Comptes importants</b></div><div class="header-right"><button id="global-search" class="command-search" type="button" aria-label="Rechercher dans tous les comptes"><span aria-hidden="true">⌕</span><span>Rechercher un compte…</span><span class="kbd">Ctrl K</span></button><span class="status-pill"><span class="local-dot"></span> Coffre ouvert</span><button id="header-lock" class="icon-button header-lock" type="button" aria-label="Verrouiller le coffre" title="Verrouiller le coffre">▣</button></div></header>
-<div class="main-content"><div class="page-heading"><div><span class="eyebrow" id="page-eyebrow">VOS ACCÈS, SOUS VOTRE CONTRÔLE</span><h1 id="page-title">Comptes importants</h1><p id="page-description">Vos accès essentiels, réunis dans votre coffre chiffré.</p></div><button id="add" class="primary"><span aria-hidden="true">＋</span> Ajouter un accès</button></div><div id="view"></div><footer><span>◇ &nbsp; Chiffré sur votre appareil</span><span>WordKeep · 0.3.0-alpha.1</span></footer></div></main>
+<div class="main-content"><div class="page-heading"><div><span class="eyebrow" id="page-eyebrow">VOS ACCÈS, SOUS VOTRE CONTRÔLE</span><h1 id="page-title">Comptes importants</h1><p id="page-description">Vos accès essentiels, réunis dans votre coffre chiffré.</p></div><button id="add" class="primary"><span aria-hidden="true">＋</span> Ajouter un accès</button></div><div id="view"></div><footer><span>◇ &nbsp; Chiffré sur votre appareil</span><span>WordKeep · 0.3.1-alpha.1</span></footer></div></main>
 </div>
 <dialog id="record-dialog" aria-labelledby="record-title"><form id="record-form"><div class="dialog-heading"><div><span class="eyebrow">VOTRE COFFRE</span><h2 id="record-title">Ajouter un accès</h2></div><button class="icon-button" type="button" id="close-record" aria-label="Fermer">✕</button></div><label for="r-section">Catégorie</label><select id="r-section"><option value="vault">Comptes importants</option><option value="real">Comptes secondaires</option><option value="test">Comptes jetables</option></select><label for="r-title">Nom du service</label><input id="r-title" required maxlength="120" placeholder="Ex. Proton Mail"><label for="r-email">Email ou identifiant</label><input id="r-email" maxlength="320" autocomplete="off" placeholder="vous@exemple.fr"><label for="r-password">Mot de passe</label><div class="input-action"><input id="r-password" type="password" required maxlength="1024" autocomplete="new-password"><button id="r-generate" type="button">Générer</button></div><label for="r-url">Adresse du site <span class="label-hint">facultatif</span></label><input id="r-url" list="site-suggestions" type="url" maxlength="2048" placeholder="https://exemple.fr" aria-describedby="url-help"><datalist id="site-suggestions"></datalist><div id="record-preview" class="record-preview" aria-live="polite"></div><p class="hint" id="url-help">Une adresse HTTPS permet d’ouvrir rapidement le site du fournisseur.</p><div class="record-options"><label for="r-favorite"><input id="r-favorite" type="checkbox"><span>Ajouter aux favoris</span></label><label for="r-mfa"><input id="r-mfa" type="checkbox"><span>J’ai activé la 2FA sur ce compte</span></label></div><p class="hint">Déclaration personnelle, non vérifiée par WordKeep.</p><label for="r-notes">Notes privées</label><textarea id="r-notes" maxlength="5000" rows="3" placeholder="Informations utiles, jamais envoyées au serveur"></textarea><p class="hint">Enregistrer ici ne crée aucun compte et ne change pas le mot de passe chez le fournisseur.</p><p id="record-error" class="error" role="alert"></p><button class="primary full" id="save-record">Chiffrer et enregistrer</button></form></dialog>
 <dialog id="detail-dialog" aria-label="Détails du compte"><div id="detail"></div></dialog>
