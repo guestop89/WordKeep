@@ -4,6 +4,8 @@
 
 Un gestionnaire de mots de passe pour ordinateur, en français, avec neuf styles sombres, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
 
+**[Télécharger WordKeep pour Windows 64 bits (.exe)](https://github.com/guestop89/WordKeep/releases/download/v0.7.0-alpha.1/WordKeep-0.7.0-alpha.1-x64-Setup.exe)** · [Tous les téléchargements](https://github.com/guestop89/WordKeep/releases/tag/v0.7.0-alpha.1)
+
 ![Le nouveau coffre sombre WordKeep — données fictives](docs/images/coffre.jpg)
 
 ## Une mise à jour pensée pour le quotidien
@@ -45,7 +47,11 @@ Une AppImage est également proposée. Son lancement direct nécessite FUSE 2 ; 
 
 ### Windows x64
 
-Utilisez l’installateur `WordKeep-0.7.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
+1. [Téléchargez l’installateur Windows x64](https://github.com/guestop89/WordKeep/releases/download/v0.7.0-alpha.1/WordKeep-0.7.0-alpha.1-x64-Setup.exe).
+2. Ouvrez le fichier `WordKeep-0.7.0-alpha.1-x64-Setup.exe` et suivez les étapes de l’assistant.
+3. Lancez WordKeep depuis le menu Démarrer.
+
+Cette préversion ne dispose pas de signature Authenticode. Pour vérifier le téléchargement, comparez le résultat de `Get-FileHash .\WordKeep-0.7.0-alpha.1-x64-Setup.exe -Algorithm SHA256` dans PowerShell avec la ligne correspondante de [SHA256SUMS](https://github.com/guestop89/WordKeep/releases/download/v0.7.0-alpha.1/SHA256SUMS).
 
 ### Mise à jour depuis 0.1
 
