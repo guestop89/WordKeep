@@ -11,7 +11,7 @@ export function safeUrl(input) {
   if (!/^https:\/\//i.test(value) || /[\u0000-\u0020\u007f\\]/u.test(value)) return null;
   // An empty userinfo segment (https://@example.com) is rejected as well.
   const authority = value.slice(value.indexOf('//') + 2).split(/[/?#]/u, 1)[0];
-  if (authority.includes('@')) return null;
+  if (!authority || authority.includes('@')) return null;
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || !url.hostname || url.username || url.password || url.port) return null;

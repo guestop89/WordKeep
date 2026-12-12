@@ -5,8 +5,20 @@ import {normalizeRecords} from './accounts.js';
 // write leaves the active vault intact and a usable recovery copy available.
 export function replaceVault(storage, slot, serialized, expected) {
   if (storage.getItem(slot) !== expected) throw Error('Le coffre a changé. Recommencez la vérification.');
-  if (expected) storage.setItem(slot + '.previous', expected);
-  storage.setItem(slot, serialized);
+  const previousSlot = slot + '.previous';
+  const previous = storage.getItem(previousSlot);
+  if (expected) storage.setItem(previousSlot, expected);
+  try {
+    storage.setItem(slot, serialized);
+  } catch (error) {
+    // Restore the prior recovery copy if a quota failure interrupted the swap.
+    // Avoid rolling back over writes made by another window.
+    if (expected && storage.getItem(slot) === expected && storage.getItem(previousSlot) === expected) {
+      if (previous === null) storage.removeItem(previousSlot);
+      else storage.setItem(previousSlot, previous);
+    }
+    throw error;
+  }
 }
 
 export function openRestore(serialized, deps) {
@@ -41,7 +53,10 @@ export function openRestore(serialized, deps) {
     pending = true; submit.disabled = true;
     try {
       if (!result) {
-        const inspected = await unlockVault(candidate, input.value);
+        const verification = unlockVault(candidate, input.value);
+        input.value = '';
+        input.disabled = true;
+        const inspected = await verification;
         if (!dialog.open || token !== deps.getEpoch() || document.hidden) return;
         inspected.records = normalizeRecords(inspected.records);
         result = inspected; input.value = ''; input.required = false; label.hidden = true;
@@ -54,14 +69,15 @@ export function openRestore(serialized, deps) {
         return;
       }
       if (!dialog.open || token !== deps.getEpoch() || document.hidden) throw Error('Session expirée. Recommencez.');
-      replaceVault(localStorage, deps.slot, serialized, original);
+      // Persist only the validated envelope, without duplicate JSON fields or padding.
+      replaceVault(localStorage, deps.slot, JSON.stringify(candidate), original);
       const restored = result;
       dialog.close();
       deps.restored(restored, candidate);
     } catch (error) {
       status.textContent = error.message || 'Impossible de restaurer cette sauvegarde.';
       input.value = '';
-    } finally { pending = false; submit.disabled = false; }
+    } finally { pending = false; submit.disabled = false; input.disabled = false; }
   };
   dialog.showModal(); input.focus();
 }

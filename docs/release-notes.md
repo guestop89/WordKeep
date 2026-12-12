@@ -1,3 +1,21 @@
+# WordKeep 0.4.0-alpha.1
+
+## Interface
+
+- À l’ouverture, le renard rejoint le formulaire en 1,36 seconde. Un clic ou une frappe interrompt immédiatement la transition. Les préférences de réduction des mouvements sont respectées.
+- Des courbes colorées entourent le cadran lumineux du coffre. Chaque section possède un accent de couleur, un pictogramme et un repère de sélection.
+- Les cartes et leurs icônes apparaissent progressivement au changement de catégorie.
+
+## Confidentialité et intégrité
+
+- Les secrets du générateur restent masqués par défaut. Les révélations expirent après 15 secondes.
+- Le verrouillage nettoie les brouillons, aperçus et résultats. Le changement de phrase vérifie la session avant enregistrement.
+- L’application refuse les permissions Web et désactive la correction orthographique. La copie native expire aussi lors du verrouillage système détecté.
+- Les imports CSV exigent un fichier UTF-8 et acceptent jusqu’à 5 000 comptes selon la place disponible. Le format chiffré v1 reste inchangé.
+- Les sauvegardes locales vérifient le contenu avant de sauter une copie identique. Un échec de remplacement du coffre déclenche une tentative de restauration de la copie de secours précédente.
+
+Version alpha sans audit indépendant.
+
 # WordKeep 0.3.1-alpha.1
 
 L’interface adopte une ambiance graphite et ambre, avec des motifs de fond discrets et une mascotte animée à l’entrée du coffre.

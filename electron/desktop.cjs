@@ -21,7 +21,15 @@ function expiringClipboard(clipboard, {schedule = setTimeout, cancel = clearTime
     cancel(timer);
     const previous = fingerprint;
     fingerprint = undefined;
-    if (previous && digest(clipboard.readText()) === previous) clipboard.clear();
+    if (!previous) return;
+    try {
+      if (digest(clipboard.readText()) === previous) clipboard.clear();
+    } catch {
+      // A temporarily unavailable system clipboard must not crash the app.
+      fingerprint = previous;
+      timer = schedule(expire, 1000);
+      timer?.unref?.();
+    }
   }
   function copy(text) {
     if (typeof text !== 'string' || !text.length || text.length > 20000)
@@ -84,13 +92,23 @@ function backupStore(userData) {
       // Serialize the validated envelope again to exclude trailing or extra data.
       const content = JSON.stringify(validateEnvelope(JSON.parse(serialized)));
       const folder = path.join(current.folder, current.directory);
+      const directory = await fs.lstat(folder);
+      if (!directory.isDirectory()) throw new Error('Dossier de sauvegarde invalide.');
       const fingerprint = digest(content);
       const snapshots = (await fs.readdir(folder)).filter(name =>
         /^coffre-[0-9]{13}-[0-9a-f]{64}\.json$/.test(name)).sort();
       const last = snapshots.at(-1);
       const lastTimestamp = Number(last?.slice(7, 20) || 0);
       let sequence = lastTimestamp;
-      if (!last?.endsWith('-' + fingerprint + '.json')) {
+      // A filename alone cannot attest that the latest snapshot survived a disk error.
+      let intact = false;
+      if (last?.endsWith('-' + fingerprint + '.json')) {
+        const file = path.join(folder, last);
+        const info = await fs.lstat(file);
+        intact = info.isFile() && info.size === Buffer.byteLength(content) &&
+          digest(await fs.readFile(file)) === fingerprint;
+      }
+      if (!intact) {
         sequence = Math.max(Date.now(), lastTimestamp + 1);
         const name = 'coffre-' + sequence + '-' + fingerprint + '.json';
         const staging = path.join(folder, '.' + randomUUID() + '.tmp');

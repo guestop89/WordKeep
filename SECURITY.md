@@ -36,3 +36,9 @@ Utilisez de préférence **Security → Advisories → Report a vulnerability** 
 Si cette option n’est pas disponible, ouvrez uniquement une issue demandant un canal de contact privé, sans détail exploitable ni donnée sensible. Le projet ne promet actuellement aucun délai de réponse ou de correction.
 
 Un signalement utile indique la version, le système, les conditions nécessaires et des étapes de reproduction utilisant des données fictives. Les anciennes versions Alpha ne bénéficient d’aucun engagement de maintenance : utilisez la version disponible la plus récente après avoir consulté ses notes de publication.
+
+## Confidentialité locale depuis la version 0.4
+
+Le générateur et les fiches masquent les mots de passe par défaut. L’affichage volontaire expire après 15 secondes, comme celui de la phrase maîtresse. Le verrouillage nettoie les champs et ferme les fenêtres de restauration. Le correcteur orthographique est désactivé.
+
+Les boutons de copie utilisent le presse-papiers natif. L’effacement conditionnel après 30 secondes est anticipé à la fermeture ou lors d’un verrouillage système détecté. Il ne couvre ni les copies manuelles, ni les historiques, ni un arrêt brutal de l’application.

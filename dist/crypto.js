@@ -1,6 +1,7 @@
 // Browser-native cryptography. No plaintext record data is persisted by this module.
 export const ITERATIONS = 600000;
 export const MAX_PLAINTEXT_BYTES = 5 * 1024 * 1024;
+export const MAX_RECORDS = 5000;
 const MAX_CIPHERTEXT_BYTES = MAX_PLAINTEXT_BYTES + 16;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -16,15 +17,18 @@ function toBase64(bytes) {
   return btoa(binary);
 }
 function fromBase64(value, expectedLength, maximum = expectedLength) {
-  if (typeof value !== 'string' || value.length > Math.ceil(maximum / 3) * 4 || value.length % 4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) fail();
-  const binary = atob(value);
-  if (binary.length > maximum || (expectedLength !== null && binary.length !== expectedLength)) fail();
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-  if (toBase64(bytes) !== value) fail();
+  if (typeof value !== 'string' || value.length > Math.ceil(maximum / 3) * 4 || value.length % 4) fail();
+  // Round-trip the binary string to reject whitespace and non-canonical padding.
+  // Avoid recursive regex matching and temporary arrays for multi-MiB backups.
+  let binary;
+  try { binary = atob(value); } catch { fail(); }
+  if (binary.length > maximum || (expectedLength !== null && binary.length !== expectedLength) || btoa(binary) !== value) fail();
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
   return bytes;
 }
-export function validateRecords(records) {
-  if (!Array.isArray(records) || records.length > 5000) fail('Le coffre doit contenir au maximum 5 000 éléments.');
+function encodeRecords(records) {
+  if (!Array.isArray(records) || records.length > MAX_RECORDS) fail('Le coffre doit contenir au maximum 5 000 éléments.');
   const ids = new Set();
   for (const record of records) {
     if (!plain(record) || Object.keys(record).length > 32 || typeof record.id !== 'string' || !record.id.length || record.id.length > 128 || ids.has(record.id)) fail('Élément du coffre invalide ou identifiant dupliqué.');
@@ -37,15 +41,27 @@ export function validateRecords(records) {
       else if (value !== null && typeof value !== 'boolean' && !(typeof value === 'number' && Number.isFinite(value))) fail();
     }
   }
-  if (encoder.encode(JSON.stringify(records)).byteLength > MAX_PLAINTEXT_BYTES) fail('Le coffre dépasse la taille maximale de 5 Mio.');
+  const bytes = encoder.encode(JSON.stringify(records));
+  if (bytes.byteLength > MAX_PLAINTEXT_BYTES) {
+    bytes.fill(0);
+    fail('Le coffre dépasse la taille maximale de 5 Mio.');
+  }
+  return bytes;
+}
+export function validateRecords(records) {
+  encodeRecords(records).fill(0);
   return records;
 }
-export function validateEnvelope(envelope) {
+function decodeEnvelope(envelope) {
   if (!plain(envelope) || Object.keys(envelope).sort().join(',') !== 'ciphertext,iterations,iv,kdf,salt,version' || envelope.version !== 1 || envelope.kdf !== 'PBKDF2-SHA256' || envelope.iterations !== ITERATIONS) fail();
   fromBase64(envelope.salt, 32);
-  fromBase64(envelope.iv, 12);
+  const iv = fromBase64(envelope.iv, 12);
   const encrypted = fromBase64(envelope.ciphertext, null, MAX_CIPHERTEXT_BYTES);
   if (encrypted.length < 18) fail();
+  return { iv, encrypted, salt: envelope.salt };
+}
+export function validateEnvelope(envelope) {
+  decodeEnvelope(envelope);
   return envelope;
 }
 export async function deriveKey(password, saltBase64) {
@@ -58,22 +74,23 @@ export async function deriveKey(password, saltBase64) {
   } finally { passwordBytes.fill(0); }
 }
 export async function seal(records, key, saltBase64) {
-  validateRecords(records);
   fromBase64(saltBase64, 32);
   if (!validKey(key)) fail('Clé de coffre invalide.');
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const plaintext = encoder.encode(JSON.stringify(records));
+  const plaintext = encodeRecords(records);
   try {
     const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: additionalData(saltBase64), tagLength: 128 }, key, plaintext);
     return { version: 1, kdf: 'PBKDF2-SHA256', iterations: ITERATIONS, salt: saltBase64, iv: toBase64(iv), ciphertext: toBase64(new Uint8Array(ciphertext)) };
   } finally { plaintext.fill(0); }
 }
 export async function open(envelope, key) {
-  validateEnvelope(envelope);
+  return decryptRecords(decodeEnvelope(envelope), key);
+}
+async function decryptRecords({iv, encrypted, salt}, key) {
   if (!validKey(key)) fail('Clé de coffre invalide.');
   let plaintext;
   try {
-    plaintext = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromBase64(envelope.iv, 12), additionalData: additionalData(envelope.salt), tagLength: 128 }, key, fromBase64(envelope.ciphertext, null, MAX_CIPHERTEXT_BYTES)));
+    plaintext = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: additionalData(salt), tagLength: 128 }, key, encrypted));
     return validateRecords(JSON.parse(decoder.decode(plaintext)));
   } catch { fail('Mot de passe maître incorrect ou coffre endommagé.'); }
   finally { plaintext?.fill(0); }
@@ -85,9 +102,9 @@ export async function createVault(records, password) {
   return { envelope: await seal(records, key, salt), key };
 }
 export async function unlockVault(envelope, password) {
-  validateEnvelope(envelope);
-  const key = await deriveKey(password, envelope.salt);
-  return { records: await open(envelope, key), key };
+  const decoded = decodeEnvelope(envelope);
+  const key = await deriveKey(password, decoded.salt);
+  return { records: await decryptRecords(decoded, key), key };
 }
 // Rejection sampling avoids modulo bias, including during the Fisher-Yates shuffle.
 function randomIndex(limit) {

@@ -23,7 +23,7 @@ let currentView = 'vault', editId = null, lastActivity = Date.now(), idleMinutes
 let filter = '', sort = 'title', accountFilter = 'all', securityFilter = 'all', visibleCount = 80;
 let searchLimit = 60, searchIndex = 0, securityLimit = 100, lastRenderedView = null;
 let lockReason = '';
-let passwordCounts = new Map(), audit = null, revealTimer = null;
+let passwordCounts = new Map(), audit = null, maskVisibleSecret = null;
 let preferences = {motion:true,compact:false};
 try { const p=JSON.parse(localStorage.getItem('wordkeep.ui') || '{}'); preferences={motion:p.motion!==false,compact:p.compact===true,focus:p.focus===true,idle:[1,2,5].includes(p.idle)?p.idle:2}; idleMinutes=preferences.idle; } catch {}
 function applyPreferences() {
@@ -128,6 +128,7 @@ async function persist(next){if(busy)throw Error('Une opération est déjà en c
 $('unlock-form').addEventListener('submit', async event => {
   event.preventDefault();
   if (busy) return;
+  maskMaster();
   const token = epoch;
   const submit = $('unlock-submit');
   const title = submit.textContent;
@@ -159,9 +160,9 @@ $('unlock-form').addEventListener('submit', async event => {
     $('gate').dataset.phase = 'idle';
     showApp();
   } catch (error) {
-    key = null;
-    records = [];
     if (token === epoch) {
+      if (key) lock();
+      $('confirm-master').value = '';
       $('gate-error').textContent = rawError(error);
       $('master').value = '';
       $('gate').dataset.phase = 'error';
@@ -169,23 +170,29 @@ $('unlock-form').addEventListener('submit', async event => {
     }
   } finally {
     busy = false;
-    submit.disabled = false;
     submit.removeAttribute('aria-busy');
-    submit.textContent = title;
+    if (token === epoch) {
+      submit.disabled = false;
+      submit.textContent = title;
+    }
     void purgeTrash();
   }
 });
 function rawError(err){return /decrypt|operation|password|mot de passe/i.test(errorMessage(err))?'Phrase secrète incorrecte ou sauvegarde endommagée.':errorMessage(err)}
+let masterTimer;
 function maskMaster() {
+  clearTimeout(masterTimer);
   $('master').type = 'password';
   $('show-master').textContent = 'Voir';
   $('show-master').setAttribute('aria-label', 'Afficher la phrase secrète');
   $('show-master').setAttribute('aria-pressed', 'false');
 }
 $('show-master').onclick = () => {
+  if (busy) return;
   const visible = $('master').type === 'text';
   if (visible) { maskMaster(); return; }
   $('master').type = 'text';
+  masterTimer = setTimeout(maskMaster, 15000);
   $('show-master').textContent = 'Masquer';
   $('show-master').setAttribute('aria-label', 'Masquer la phrase secrète');
   $('show-master').setAttribute('aria-pressed', 'true');
@@ -209,7 +216,13 @@ $('import-file').onchange=async()=>{
   const file=$('import-file').files[0]; $('import-file').value='';
   if(!file||busy)return;
   if(file.size>8*1024*1024)return toast('Sauvegarde trop volumineuse (8 Mo maximum).');
-  restoreText(await file.text());
+  const token = epoch;
+  try {
+    const serialized = await file.text();
+    if (token === epoch && !busy && !document.hidden && !document.querySelector('dialog[open]')) restoreText(serialized);
+  } catch {
+    if (token === epoch) toast('Lecture de la sauvegarde impossible.', 'error');
+  }
 };
 const previousButton=button('Récupérer le coffre précédent',()=>{
   const previous=localStorage.getItem(SLOT+'.previous');
@@ -218,7 +231,15 @@ const previousButton=button('Récupérer le coffre précédent',()=>{
 $('gate-import').after(previousButton);
 function confirmDeletion(){return new Promise(resolve=>{const d=el('dialog'),h=el('h2',null,'Supprimer cet accès ?'),p=el('p',null,'Ce compte sera placé dans la corbeille chiffrée et pourra être restauré.');let accepted=false;d.append(h,p,button('Annuler',()=>d.close()),button('Supprimer',()=>{accepted=true;d.close()},'secondary danger'));document.body.append(d);d.addEventListener('close',()=>{d.remove();resolve(accepted)},{once:true});d.showModal()})}
 function clearSecrets() {
-  clearTimeout(revealTimer);passwordCounts.clear();audit=null;
+  maskVisibleSecret?.();
+  clearTimeout(toast.timer);
+  $('toast').hidden = true;
+  $('toast').replaceChildren();
+  $('record-preview').replaceChildren();
+  recordInitial = '';
+  for (const section of sectionNames) $('count-' + section).textContent = '';
+  passwordCounts.clear();
+  audit = null;
   for(const i of document.querySelectorAll('input:not([type=file]),textarea')){
     if(i.type==='checkbox')i.checked=false;else if(i.type!=='range')i.value='';
   }
@@ -233,6 +254,7 @@ function lock(reason = 'Coffre verrouillé.') {
   clearSecrets();$('app').hidden=true;$('gate').hidden=false;setupGate();$('gate-description').textContent=lockReason;
 }
 function showApp() {
+  maskMaster();
   $('gate').hidden=true;$('app').hidden=false;$('master').value='';$('confirm-master').value='';
   lastActivity=Date.now();rebuildIndexes();render();animateLogin();void autoBackup();resumePendingCsv(toolsDeps());
 }
@@ -273,15 +295,20 @@ function markSearchResult(){
 }
 
 $('search-dialog').addEventListener('close',()=>{$('global-query').value='';$('global-results').replaceChildren();});
-$('record-dialog').addEventListener('close',()=>{$('record-form').reset();editId=null;$('record-preview').replaceChildren();});
-$('detail-dialog').addEventListener('close',()=>{clearTimeout(revealTimer);$('detail').replaceChildren();});
+$('record-dialog').addEventListener('close',()=>{recordInitial='';$('record-form').reset();editId=null;$('record-preview').replaceChildren();});
+$('detail-dialog').addEventListener('close',()=>{maskVisibleSecret?.();$('detail').replaceChildren();});
 for(const event of ['pointerdown','input','scroll'])document.addEventListener(event,()=>lastActivity=Date.now(),{passive:true});
 setInterval(()=>{if(key&&Date.now()-lastActivity>=idleMinutes*60000)lock('Coffre verrouillé après '+idleMinutes+' minute(s) d’inactivité.');},1000);
-window.addEventListener('blur',()=>{ maskMaster();if(key||busy)lock('Coffre verrouillé en quittant la fenêtre.');});
+function protectBackground() {
+  maskMaster();
+  // Recovery dialogs can hold decrypted data even before the main vault opens.
+  if (key || busy || document.querySelector('dialog[open]')) lock('Coffre verrouillé en quittant la fenêtre.');
+}
+window.addEventListener('blur', protectBackground);
 window.wordkeepDesktop?.onLock(()=>lock('Coffre verrouillé par la session système.'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(key||busy))lock();});
-window.addEventListener('pagehide',()=>{if(key||busy)lock();});
-window.addEventListener('storage',e=>{if(e.key===SLOT){if(key||busy){lock();toast('Coffre modifié dans une autre fenêtre : verrouillage de sécurité.');}else setupGate();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)protectBackground();});
+window.addEventListener('pagehide',()=>lock());
+window.addEventListener('storage',e=>{if(e.key===SLOT||e.key===null){if(key||busy||document.querySelector('dialog[open]')){lock();toast('Coffre modifié dans une autre fenêtre : verrouillage de sécurité.');}else setupGate();}});
 document.addEventListener('keydown',e=>{
   lastActivity=Date.now();if(!key)return;
   const cmd=e.ctrlKey||e.metaKey;
@@ -328,6 +355,7 @@ function tip(title,text) {
 }
 function render() {
   if(!key)return;
+  maskVisibleSecret?.();
   for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===currentView);if(b.dataset.view===currentView)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
   $('breadcrumb').textContent=labels[currentView];$('page-title').textContent=labels[currentView];$('page-description').textContent=descriptions[currentView];
   $('page-eyebrow').textContent=currentView==='security'?'PRENDRE SOIN DE SES ACCÈS':currentView==='generator'?'UNIQUE, PAR DÉFAUT':'VOTRE VIE NUMÉRIQUE, BIEN GARDÉE';
@@ -442,6 +470,37 @@ async function copy(value, target = document.activeElement) {
   if(!key)return;if(!value){copyFeedback(target,false);toast('Ce champ est vide.');return;}
   try{if(window.wordkeepDesktop)await window.wordkeepDesktop.copy(value);else await navigator.clipboard.writeText(value);copyFeedback(target,true);toast('Copié. Effacement automatique après 30 secondes dans l’application de bureau.');}catch{copyFeedback(target,false);toast('Copie indisponible. Ouvrez le compte pour sélectionner le texte.');}
 }
+document.addEventListener('beforetoggle', event => {
+  if (event.target instanceof HTMLDialogElement && event.newState === 'open') {
+    maskMaster();
+    maskVisibleSecret?.();
+  }
+}, true);
+function secretDisplay(output, read) {
+  let visible = false;
+  let revealTimer;
+  function mask() {
+    clearTimeout(revealTimer);
+    if (maskVisibleSecret === mask) maskVisibleSecret = null;
+    visible = false;
+    output.textContent = '••••••••••••••••';
+    reveal.querySelector('span').textContent = 'Afficher';
+    reveal.setAttribute('aria-pressed', 'false');
+  }
+  const reveal = button('Afficher', () => {
+    if (visible) return mask();
+    if (!key || !output.isConnected || !read()) return;
+    maskVisibleSecret?.();
+    maskVisibleSecret = mask;
+    visible = true;
+    output.textContent = read();
+    reveal.querySelector('span').textContent = 'Masquer';
+    reveal.setAttribute('aria-pressed', 'true');
+    revealTimer = setTimeout(mask, 15000);
+  }, 'secondary', 'eye');
+  mask();
+  return { reveal, mask };
+}
 function showDetail(r) {
   if(!key)return;if($('search-dialog').open)$('search-dialog').close();const host=$('detail');host.replaceChildren();
   const head=el('div','dialog-heading'),service=el('div','service'),text=el('div');text.append(el('span','eyebrow',labels[r.section]),el('h2',null,r.title));service.append(logo(r),text);head.append(service,iconButton('Fermer','close',()=>$('detail-dialog').close()));host.append(head);
@@ -449,9 +508,8 @@ function showDetail(r) {
   for(const [label,value] of [['Email / identifiant',r.email],['Mot de passe',null],['Site web',r.url],['Notes privées',r.notes]]){
     const field=el('div','detail-field');field.append(el('label',null,label));
     if(value===null){
-      const pass=el('div','detail-value detail-password','••••••••••••••••'),actions=el('div','button-row');let visible=false;
-      const hide=()=>{visible=false;pass.textContent='••••••••••••••••';reveal.querySelector('span').textContent='Afficher';};
-      const reveal=button('Afficher',()=>{clearTimeout(revealTimer);if(visible)hide();else{visible=true;pass.textContent=r.password;reveal.querySelector('span').textContent='Masquer';revealTimer=setTimeout(hide,15000);}},'secondary','eye');
+      const pass=el('div','detail-value detail-password'), actions=el('div','button-row');
+      const {reveal}=secretDisplay(pass,()=>r.password);
       actions.append(reveal,button('Copier le mot de passe',()=>copy(r.password),'secondary','copy'));field.append(pass,actions);
     }else{field.append(el('div','detail-value',value||'Non renseigné'));if(label==='Email / identifiant'&&value)field.append(button('Copier l’identifiant',()=>copy(value),'text-button','copy'));}
     host.append(field);
@@ -464,7 +522,20 @@ function showDetail(r) {
   host.append(actions,el('p','hint','La 2FA est une information déclarée par vous. Changer le mot de passe ouvre le site du fournisseur ; enregistrez ensuite le nouveau secret ici. Le presse-papiers et son historique restent gérés par votre système.'));
   $('detail-dialog').showModal();
 }
-function renderGenerator(v){const grid=el('div','two-col'),{p,body}=panel('Un secret différent, à chaque fois');const out=el('div','generated'),length=el('input'),label=el('label',null,'Longueur · 24 caractères');length.type='range';length.min=16;length.max=64;length.value=24;length.setAttribute('aria-label','Longueur du mot de passe');const checks=el('div','check-grid'),options={};for(const [name,text]of [['upper','Majuscules'],['lower','Minuscules'],['digits','Chiffres'],['symbols','Symboles']]){const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;options[name]=c;l.append(c,el('span',null,text));checks.append(l)}let password='';const generate=()=>{try{password=generatePassword(Number(length.value),Object.fromEntries(Object.entries(options).map(([n,c])=>[n,c.checked])));out.textContent=password}catch(err){password='';out.textContent='Sélectionnez au moins un type de caractères.'}};length.oninput=()=>{label.textContent='Longueur · '+length.value+' caractères';generate()};for(const c of Object.values(options))c.onchange=generate;const actions=el('div','button-row');actions.append(button('Régénérer',generate,'primary'),button('Copier',()=>password&&copy(password)),button('Enregistrer un accès',()=>{if(password)openRecord(null,{password})}));body.append(el('p',null,'Génération cryptographique locale. Aucun mot de passe n’est envoyé au serveur.'),out,label,length,checks,actions);generate();const right=panel('Identité de test');const email=el('div','generated');function fakeEmail(){email.textContent='test-'+generatePassword(12,{upper:false,lower:true,digits:true,symbols:false})+'@example.invalid'}fakeEmail();right.body.append(el('p',null,'Une adresse réservée aux essais. Elle ne reçoit pas d’emails et ne correspond à aucune boîte créée.'),email,button('Nouvelle identité',fakeEmail),button('Enregistrer comme compte jetable',()=>openRecord(null,{section:'test',title:'Identité de test',email:email.textContent,password:generatePassword(24)}),'text-button'));grid.append(p,right.p);v.append(grid);const aliases=panel('Besoin d’un véritable alias email ?');aliases.body.append(el('p',null,'Créez un alias chez un fournisseur, puis sauvegardez-le dans WordKeep. Ces services externes nécessitent leur propre compte.'),link('SimpleLogin','https://app.simplelogin.io/','Créer un alias transférant les messages vers votre boîte.'),link('Firefox Relay','https://relay.firefox.com/','Gérer des masques email.'),link('Proton Pass','https://pass.proton.me/','Créer des alias selon les conditions de votre offre.'));v.append(aliases.p)}
+function renderGenerator(v){const grid=el('div','two-col'),{p,body}=panel('Un secret différent, à chaque fois');const out=el('div','generated'),length=el('input'),label=el('label',null,'Longueur · 24 caractères');length.type='range';length.min=16;length.max=64;length.value=24;length.setAttribute('aria-label','Longueur du mot de passe');const checks=el('div','check-grid'),options={};for(const [name,text]of [['upper','Majuscules'],['lower','Minuscules'],['digits','Chiffres'],['symbols','Symboles']]){const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;options[name]=c;l.append(c,el('span',null,text));checks.append(l)}let password='';
+  const {reveal, mask} = secretDisplay(out, () => password);
+  const generate = () => {
+    mask();
+    try {
+      password = generatePassword(Number(length.value), Object.fromEntries(Object.entries(options).map(([n,c])=>[n,c.checked])));
+      reveal.disabled = false;
+    } catch {
+      password = '';
+      reveal.disabled = true;
+      out.textContent = 'Sélectionnez au moins un type de caractères.';
+    }
+  };
+  length.oninput=()=>{label.textContent='Longueur · '+length.value+' caractères';generate()};for(const c of Object.values(options))c.onchange=generate;const actions=el('div','button-row');actions.append(button('Régénérer',generate,'primary'),reveal,button('Copier',()=>password&&copy(password)),button('Enregistrer un accès',()=>{mask();if(password)openRecord(null,{password})}));body.append(el('p',null,'Génération locale. Le mot de passe reste masqué sauf si vous l’affichez pendant 15 secondes.'),out,label,length,checks,actions);generate();const right=panel('Identité de test');const email=el('div','generated');function fakeEmail(){email.textContent='test-'+generatePassword(12,{upper:false,lower:true,digits:true,symbols:false})+'@example.invalid'}fakeEmail();right.body.append(el('p',null,'Une adresse réservée aux essais. Elle ne reçoit pas d’emails et ne correspond à aucune boîte créée.'),email,button('Nouvelle identité',fakeEmail),button('Enregistrer comme compte jetable',()=>openRecord(null,{section:'test',title:'Identité de test',email:email.textContent,password:generatePassword(24)}),'text-button'));grid.append(p,right.p);v.append(grid);const aliases=panel('Besoin d’un véritable alias email ?');aliases.body.append(el('p',null,'Créez un alias chez un fournisseur, puis sauvegardez-le dans WordKeep. Ces services externes nécessitent leur propre compte.'),link('SimpleLogin','https://app.simplelogin.io/','Créer un alias transférant les messages vers votre boîte.'),link('Firefox Relay','https://relay.firefox.com/','Gérer des masques email.'),link('Proton Pass','https://pass.proton.me/','Créer des alias selon les conditions de votre offre.'));v.append(aliases.p)}
 function renderSecurity(v) {
   const data=audit||auditRecords(activeRecords()),healthy=activeRecords().filter(r=>strength(r)==='unique').length;
   const summary=el('section','security-summary'),copy=el('div'),score=el('div','security-score');
@@ -520,7 +591,31 @@ function renderSettings(v) {
   change.onsubmit=async e=>{
     e.preventDefault();if(busy)return;if(fields[1].value!==fields[2].value)return toast('Les nouvelles phrases ne correspondent pas.');
     busy=true;submit.disabled=true;const token=epoch,original=snapshot;
-    try{await unlockVault(envelope,fields[0].value);const result=await createVault(records,fields[1].value);if(token!==epoch||!key)throw Error('Le coffre a été verrouillé.');if(readStorage()!==original){lock();throw Error('Le coffre a changé dans une autre fenêtre.');}const serialized=JSON.stringify(result.envelope);localStorage.setItem(SLOT,serialized);snapshot=serialized;envelope=result.envelope;key=result.key;void autoBackup();fields.forEach(i=>i.value='');toast('Coffre rechiffré. Exportez une nouvelle sauvegarde.');}catch(err){toast(rawError(err), 'error');}finally{busy=false;submit.disabled=false;}
+    // Freeze the confirmed inputs until both cryptographic operations have finished.
+    fields.forEach(input => input.readOnly = true);
+    try {
+      await unlockVault(envelope,fields[0].value);
+      if (token !== epoch || !key || !change.isConnected) return;
+      const result = await createVault(records,fields[1].value);
+      if (token !== epoch || !key || !change.isConnected) return;
+      if (readStorage() !== original) {
+        lock('Le coffre a changé dans une autre fenêtre.');
+        return;
+      }
+      const serialized = JSON.stringify(result.envelope);
+      localStorage.setItem(SLOT,serialized);
+      snapshot = serialized;
+      envelope = result.envelope;
+      key = result.key;
+      void autoBackup();
+      toast('Coffre rechiffré. Exportez une nouvelle sauvegarde.');
+    } catch(err) {
+      if (token === epoch) toast(rawError(err), 'error');
+    } finally {
+      busy = false;
+      submit.disabled = false;
+      fields.forEach(input => {input.readOnly = false; input.value = '';});
+    }
   };
   body.append(backup,auto,comfort,shortcuts,change);v.append(p,tip('Votre vie privée reste au centre','Les noms, emails, mots de passe, notes, favoris et déclarations de 2FA sont chiffrés ensemble. Seuls les réglages d’affichage sont enregistrés séparément. Une application ou un appareil compromis peut exposer un coffre ouvert. WordKeep reste une ALPHA sans audit indépendant.'));
 }

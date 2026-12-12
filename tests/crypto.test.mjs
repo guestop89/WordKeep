@@ -67,3 +67,13 @@ test('password generator uses selected categories and accepts no invalid configu
 test('creating a vault refuses a short master password', async () => {
   await assert.rejects(createVault([], 'too-short'), /16/);
 });
+
+test('envelope validation accepts the v1 size boundary and rejects noncanonical base64', () => {
+  const base = { version: 1, kdf: 'PBKDF2-SHA256', iterations: ITERATIONS, salt: btoa('s'.repeat(32)), iv: btoa('i'.repeat(12)) };
+  const max = 5 * 1024 * 1024 + 16;
+  const ciphertext = btoa('x'.repeat(max));
+  assert.doesNotThrow(() => validateEnvelope({ ...base, ciphertext }));
+  for (const value of [btoa('x'.repeat(max + 1)), 'A'.repeat(25) + 'B==', 'A'.repeat(24) + '    ']) {
+    assert.throws(() => validateEnvelope({ ...base, ciphertext: value }), /Format de coffre/);
+  }
+});

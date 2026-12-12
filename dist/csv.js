@@ -1,4 +1,18 @@
 import { safeUrl } from './accounts.js';
+import { MAX_RECORDS } from './crypto.js';
+
+// Bound the number of options and preview entries before creating DOM nodes.
+const MAX_COLUMNS = 256;
+const MAX_FIELD_LENGTH = 20000;
+
+export function decodeCsv(bytes) {
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch { throw Error('Encodage CSV invalide. Exportez le fichier en UTF-8.'); }
+  finally { bytes.fill(0); }
+  if (text.includes('\0')) throw Error('Caractère nul dans le CSV. Vérifiez le format UTF-8.');
+  return text;
+}
 
 export const csvFields = {
   title: 'Nom du service', email: 'Identifiant', password: 'Mot de passe', url: 'Adresse du site', notes: 'Notes',
@@ -36,10 +50,16 @@ export function parseCsv(input) {
   const delimiter = delimiterOf(text);
   const rows = [];
   let row = [], field = '', quoted = false, closedQuote = false;
-  const finishField = () => { row.push(field); field = ''; closedQuote = false; };
+  const finishField = () => {
+    if (row.length >= MAX_COLUMNS) throw Error('Le CSV dépasse 256 colonnes.');
+    row.push(field); field = ''; closedQuote = false;
+  };
   const finishRow = () => {
     finishField();
-    if (row.some(Boolean)) rows.push(row);
+    if (row.some(Boolean)) {
+      if (rows.length > MAX_RECORDS) throw Error('Importez le CSV par lots de 5 000 comptes maximum.');
+      rows.push(row);
+    }
     row = [];
   };
   for (let i = 0; i < text.length; i++) {
@@ -55,6 +75,7 @@ export function parseCsv(input) {
     } else if (char === '"' && !field && !closedQuote) quoted = true;
     else if (char === '"' || closedQuote) throw Error('Guillemets CSV incorrects.');
     else field += char;
+    if (field.length > MAX_FIELD_LENGTH) throw Error('Un champ CSV dépasse 20 000 caractères.');
   }
   if (quoted) throw Error('Une valeur CSV entre guillemets est incomplète.');
   finishRow();
@@ -69,6 +90,9 @@ function accountKey(record) {
 }
 
 export function previewCsv(parsed, mapping, records) {
+  if (Object.keys(csvFields).some(key => !Number.isInteger(mapping[key]) || mapping[key] < -1 || mapping[key] >= parsed.header.length)) {
+    throw Error('Association de colonnes invalide.');
+  }
   if (mapping.password < 0 || (mapping.title < 0 && mapping.url < 0)) {
     throw Error('Associez le mot de passe et au moins le nom du service ou son URL.');
   }
@@ -82,6 +106,7 @@ export function previewCsv(parsed, mapping, records) {
     record.title = record.title.trim() || (url && new URL(url).hostname) || '';
     const error = row.length !== parsed.header.length ? 'Nombre de colonnes incohérent'
       : !record.title || !record.password ? 'Nom ou mot de passe manquant'
+      : [record.title, record.email, record.password].some(value => /[\r\n]/.test(value)) ? 'Retour à la ligne dans un champ à ligne unique'
       : record.url && !url ? 'URL HTTPS non valide'
       : record.title.length > 120 || record.email.length > 320 || record.password.length > 1024 || record.notes.length > 5000
         ? 'Champ trop long pour une fiche WordKeep' : '';

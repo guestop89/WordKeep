@@ -1,6 +1,6 @@
-import { generatePassword, MAX_PLAINTEXT_BYTES } from './crypto.js';
+import { generatePassword, MAX_PLAINTEXT_BYTES, MAX_RECORDS } from './crypto.js';
 import { safeUrl } from './accounts.js';
-import { csvFields, guessMapping, parseCsv, previewCsv } from './csv.js';
+import { csvFields, decodeCsv, guessMapping, parseCsv, previewCsv } from './csv.js';
 
 const TRASH_LIFETIME = 30 * 24 * 60 * 60 * 1000;
 
@@ -116,9 +116,9 @@ export function openCsvImport(deps, selectedFile) {
     if (!file) return;
     try {
       if (file.size > MAX_PLAINTEXT_BYTES * 2) throw Error('CSV trop volumineux. Importez-le par lots de 10 Mio maximum.');
-      const text = await file.text();
-      if (!valid() || attempt !== generation) return;
-      const parsed = parseCsv(text);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!valid() || attempt !== generation) { bytes.fill(0); return; }
+      const parsed = parseCsv(decodeCsv(bytes));
       buildPreview(area, parsed, deps, valid, dialog);
     } catch (error) {
       if (valid() && attempt === generation) status.textContent = error.message;
@@ -164,7 +164,10 @@ function buildPreview(area, parsed, deps, valid, dialog) {
     const summary = element('p', '', 'hint');
     function updateSummary() {
       summary.textContent = selected.size + ' compte(s) sélectionné(s) sur ' + entries.length + '. Les doublons sont décochés par défaut.';
-      proceed.disabled = !selected.size;
+      const remaining = MAX_RECORDS - snapshot.length;
+      const tooMany = selected.size > remaining;
+      if (tooMany) summary.textContent += ' Places restantes dans le coffre, corbeille comprise : ' + remaining + '.';
+      proceed.disabled = !selected.size || tooMany;
     }
     function appendRows() {
       const end = Math.min(shown + 50, entries.length);

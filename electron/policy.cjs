@@ -1,7 +1,7 @@
 'use strict';
 const ASSETS = new Set(['index.html', 'app.js', 'accounts.js', 'vault-tools.js', 'csv.js', 'interactions.js', 'recovery.js', 'crypto.js', 'style.css', 'ambience.css', 'hero.css', 'logo.svg']);
 const LOGOS = new Set(['google','microsoft','outlook','proton','github','discord','steam','spotify','netflix','amazon','apple','reddit','facebook','instagram','twitch','linkedin','paypal','cloudflare']);
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; frame-ancestors 'none'";
 function assetPath(value) {
   try {
     const u = new URL(value);
@@ -19,10 +19,10 @@ function allowedExternal(value) {
     return u.protocol === 'https:' && !u.username && !u.password && !u.port && Boolean(u.hostname);
   } catch { return false; }
 }
-function allowedPermission(permission, value, mainFrame) {
-  try {
-    const u = new URL(value);
-    return permission === 'clipboard-sanitized-write' && mainFrame !== false && u.protocol === 'wordkeep:' && u.hostname === 'app' && !u.port && !u.username && !u.password && ['', '/', '/index.html'].includes(u.pathname);
-  } catch { return false; }
+// The only application clipboard action goes through the timed native bridge.
+function denyWebPermissions(session) {
+  session.setPermissionCheckHandler(() => false);
+  session.setPermissionRequestHandler((_contents, _permission, respond) => respond(false));
+  session.setDevicePermissionHandler(() => false);
 }
-module.exports = {allowedExternal, assetPath, allowedPermission, CSP};
+module.exports = {allowedExternal, assetPath, denyWebPermissions, CSP};

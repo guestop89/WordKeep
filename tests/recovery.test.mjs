@@ -7,6 +7,7 @@ function storage(initial, failAt) {
   return {
     values,
     getItem: key => values.get(key) ?? null,
+    removeItem: key => values.delete(key),
     setItem(key, value) {
       if (key === failAt) throw new Error('QuotaExceeded');
       values.set(key, value);
@@ -28,5 +29,13 @@ test('a failed recovery-copy write prevents replacement; a failed replacement re
     const store = storage({vault:'encrypted original'}, failAt);
     assert.throws(() => replaceVault(store, 'vault', 'encrypted replacement', 'encrypted original'));
     assert.equal(store.getItem('vault'), 'encrypted original');
+    assert.equal(store.getItem('vault.previous'), null);
   }
+});
+
+test('quota failure rolls back the recovery slot without losing the previous encrypted copy', () => {
+  const store = storage({vault:'current', 'vault.previous':'older'}, 'vault');
+  assert.throws(() => replaceVault(store, 'vault', 'replacement', 'current'), /QuotaExceeded/);
+  assert.equal(store.getItem('vault'), 'current');
+  assert.equal(store.getItem('vault.previous'), 'older');
 });

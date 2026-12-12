@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, previewCsv, guessMapping } from '../dist/csv.js';
+import { decodeCsv, parseCsv, previewCsv, guessMapping } from '../dist/csv.js';
 import { normalizeRecords } from '../dist/accounts.js';
 import { createVault, unlockVault } from '../dist/crypto.js';
 import { purgeExpiredTrash, moveToTrash } from '../dist/vault-tools.js';
@@ -58,4 +58,27 @@ test('a session lock during a trash operation cancels success feedback; failed w
   assert.equal(await moveToTrash(item.id, deps), false);
   assert.equal(notified, false);
   assert.equal(item.deletedAt, undefined);
+});
+
+test('CSV decoding rejects invalid UTF-8 and NULs without silently modifying secrets, and clears input bytes', () => {
+  for (const bytes of [Uint8Array.of(0xff), Uint8Array.of(65,0,66)]) {
+    assert.throws(() => decodeCsv(bytes), /UTF-8/);
+    assert.ok(bytes.every(byte => byte === 0));
+  }
+  const bytes = new TextEncoder().encode('été💧');
+  assert.equal(decodeCsv(bytes), 'été💧');
+  assert.ok(bytes.every(byte => byte === 0));
+});
+
+test('CSV parsing bounds the preview, preserves multiline notes, and flags unsuitable credentials', () => {
+  assert.throws(() => parseCsv('name,password\n' + 'a,b\n'.repeat(5001)), /5 000/);
+  assert.equal(parseCsv('name,password\n' + 'a,b\n'.repeat(5000)).rows.length, 5000);
+  assert.throws(() => parseCsv(','.repeat(256) + '\na,b'), /256/);
+  assert.throws(() => parseCsv('name,password\na,' + 'b'.repeat(20001)), /20 000/);
+  const parsed = parseCsv('name,password,url\nsite,"a\nb",https://example.test/\nsite,abc,https:///example.test/');
+  const mapping = guessMapping(parsed.header);
+  const entries = previewCsv(parsed, mapping, []);
+  assert.match(entries[0].error, /ligne/);
+  assert.match(entries[1].error, /URL/);
+  assert.throws(() => previewCsv(parsed, { ...mapping, password: 3 }, []), /colonnes/);
 });

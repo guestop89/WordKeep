@@ -65,3 +65,59 @@
 @media (max-width: 760px) {
   .hero-emblem { display: none; }
 }
+
+/* The opening shares the login illustration. Its final position is measured once. */
+#opening {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 10000;
+  background: radial-gradient(ellipse at 42% 42%, #312940, transparent 57%),
+              radial-gradient(ellipse at 74% 60%, #142f3a, transparent 52%), #0d111b;
+}
+#opening[hidden] { display: none; }
+#opening svg {
+  width: min(390px, 72vw, 58vh);
+  margin-bottom: 104px;
+  overflow: visible;
+}
+#opening div {
+  position: absolute;
+  top: calc(50% + min(126px, 23vw, 19vh) - 48px);
+  text-align: center;
+}
+#opening b { font-size: 34px; letter-spacing: -.055em; }
+#opening span { color: #ffb585; }
+#opening small {
+  display: block;
+  margin-top: 9px;
+  padding-left: .3em;
+  color: #bac6ed;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .3em;
+}
+.trace { stroke-dasharray: 1; animation: draw-dial 930ms ease-out both; }
+@keyframes draw-dial {
+  from { stroke-dashoffset: 1; }
+  70% { opacity: .9; }
+  to { stroke-dashoffset: 0; opacity: 0; }
+}
+.dial-light { transform-origin: 180px 114px; animation: dial 36s linear infinite; }
+@keyframes dial { to { transform: rotate(1turn); } }
+.warm-light, .lock-light, .sparkles use { transform-box: fill-box; transform-origin: center; }
+.warm-light { animation: glow 5s ease-in-out infinite alternate; }
+.lock-light { opacity: .45; animation: glow 2.8s ease-in-out infinite alternate; }
+@keyframes glow {
+  from { opacity: .35; transform: scale(.8); }
+  to { opacity: .94; transform: scale(1.13); }
+}
+.sparkles use { animation: glimmer 5.2s ease-in-out infinite; }
+.sparkles use:nth-child(2) { animation-delay: -1.7s; }
+.sparkles use:nth-child(3) { animation-delay: -3.4s; }
+@keyframes glimmer {
+  0%, 60%, 100% { opacity: .24; transform: scale(.52); }
+  80% { opacity: 1; transform: scale(1.08); }
+}

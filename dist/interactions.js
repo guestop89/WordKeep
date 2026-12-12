@@ -39,10 +39,24 @@ export function animateLogin() {
 }
 
 export function animatePage() {
-  play(document.getElementById('view'), [
-    {opacity: .82, transform: 'translateY(4px)'},
+  const enter = [
+    {opacity: .68, transform: 'translateY(7px)'},
     {opacity: 1, transform: 'none'},
-  ], 160);
+  ];
+  play(document.querySelector('.page-heading'), enter, 210);
+  // render() inserts the new view synchronously after this call.
+  queueMicrotask(() => {
+    const view = document.getElementById('view');
+    if (!view?.offsetWidth) return;
+    play(view, enter, 245);
+    view.querySelectorAll('.stat-icon').forEach((icon, index) => {
+      play(icon, [
+        {transform: 'scale(.82) rotate(-8deg)'},
+        {transform: 'scale(1.05)', offset: .66},
+        {transform: 'none'},
+      ], 280 + index * 65);
+    });
+  });
 }
 
 export function animateFavorite(button) {
@@ -190,4 +204,47 @@ export function initAtmosphere() {
     ], 150);
   }, true);
   updateAmbient();
+  welcomeOnce(emblem, gate);
+}
+
+// Presentational only. No timer, input capture or dependency on vault state.
+function welcomeOnce(emblem, gate) {
+  const opening = document.getElementById('opening');
+  if (!opening || document.hidden || reducedMotion() || !emblem.offsetWidth) return;
+  opening.hidden = false;
+  const logo = opening.querySelector('svg');
+  const from = logo.getBoundingClientRect();
+  const to = emblem.querySelector('svg').getBoundingClientRect();
+  const x = to.x + to.width / 2 - from.x - from.width / 2;
+  const y = to.y + to.height / 2 - from.y - from.height / 2;
+  const scale = Math.min(to.width / from.width, to.height / from.height);
+  const easing = 'cubic-bezier(.36,0,.19,1)';
+  const flight = logo.animate([
+    {opacity: 0, transform: 'translateY(12px) scale(.8)', easing},
+    {opacity: 1, transform: 'scale(1.035)', offset: .32, easing},
+    {opacity: 1, transform: 'scale(1)', offset: .55, easing},
+    {opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')'},
+  ], {duration: 1210, fill:'forwards'});
+  const label = opening.querySelector('div').animate([
+    {opacity: 0, transform: 'translateY(7px)'},
+    {opacity: 1, transform: 'none', offset: .42},
+    {opacity: 1, transform: 'none', offset: .74},
+    {opacity: 0, transform: 'translateY(-5px)'},
+  ], {duration: 840, delay: 105, fill: 'both'});
+  const fade = opening.animate([{opacity: 1}, {opacity: 0}], {duration: 270, delay: 1090, fill:'forwards'});
+  const listeners = new AbortController();
+  const observer = new MutationObserver(finish);
+  function finish() {
+    listeners.abort();
+    observer.disconnect();
+    opening.hidden = true;
+    for (const effect of [flight, label, fade]) effect.cancel();
+  }
+  observer.observe(gate, {attributes:true, attributeFilter:['hidden','data-phase']});
+  observer.observe(document.documentElement, {attributes:true, attributeFilter:['data-motion']});
+  for (const type of ['pointerdown','keydown','wheel','resize','blur','visibilitychange']) {
+    window.addEventListener(type, finish, {signal:listeners.signal, capture:true, passive:true});
+  }
+  motionPreference.addEventListener('change', finish, {signal:listeners.signal});
+  fade.onfinish = finish;
 }
