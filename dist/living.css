@@ -136,3 +136,22 @@
   from { transform:scale(.91); opacity:.25; }
   to { transform:scale(1.05); opacity:.95; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion="off"]) .stage .scenery {
+    .curtain { animation:northern-lights 8s ease-in-out infinite alternate; }
+    .ice-light { animation:reflection 4s ease-in-out infinite alternate; }
+    .lantern { animation:sway 3.2s ease-in-out infinite alternate; }
+    .maples { animation:autumn 7s ease-in-out infinite alternate; }
+    .beacon { animation:reflection 1.9s ease-in-out infinite alternate; }
+    .light-rail { animation:crossing 6s linear infinite; }
+  }
+}
+@keyframes northern-lights {
+  from { transform:translateX(-22px) skewY(-2deg); opacity:.69; }
+  to { transform:translateX(26px) skewY(2deg); opacity:1; }
+}
+@keyframes reflection { from { opacity:.28; } to { opacity:.96; } }
+@keyframes sway { from { transform:rotate(-7deg); } to { transform:rotate(8deg); } }
+@keyframes autumn { from { transform:translate(-23px,-31px); } to { transform:translate(24px,35px); } }
+@keyframes crossing { from { transform:translateX(-230px); } 49%,100% { transform:translateX(650px); } }

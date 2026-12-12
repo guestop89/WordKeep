@@ -156,13 +156,30 @@ dialog::backdrop {
 #app:has(.active[data-view="real"]), #app:has(.active[data-view="security"]) { --section: var(--mint); }
 #app:has(.active[data-view="test"]), #app:has(.active[data-view="generator"]) { --section: var(--iris); }
 #page-eyebrow, #nav button.active, #nav button.active .nav-icon, #nav button.active em { color: var(--section); }
-#nav button.active {
+#nav button.active { background:none; border-color:transparent; }
+#nav button { position:relative; z-index:2; }
+#nav button:active { transform:none; }
+#nav-marker::before {
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:0;
+  width:var(--tab-width);
+  height:var(--tab-height);
+  border-radius:9px;
+  border:1px solid;
+  box-sizing:border-box;
   background: linear-gradient(100deg, color-mix(in srgb,var(--section) 16%, transparent), transparent);
   border-color: color-mix(in srgb,var(--section) 23%, transparent);
 }
 #nav button.active em { background-color: color-mix(in srgb,var(--section) 10%, transparent); }
 #nav-marker { background: var(--section); box-shadow: 0 0 12px color-mix(in srgb,var(--section) 52%,transparent); }
-#nav-marker.ready { transition: transform 280ms cubic-bezier(.22,.85,.25,1), background-color 240ms, height 180ms, width 180ms; }
+#nav-marker.ready, #nav-marker.ready::before {
+  transition:transform 270ms cubic-bezier(.22,.75,.22,1), background-color 240ms, height 270ms, width 270ms;
+}
+@media (max-width:760px) {
+  #nav-marker::before { top:auto; bottom:0; left:-8px; }
+}
 #nav .nav-icon {
   width: 19px;
   height: 19px;
@@ -175,6 +192,6 @@ dialog::backdrop {
 }
 #nav button:hover .nav-icon { color: #ebeaff; }
 #nav .nav-icon, .quick-card .ui-icon, .primary .ui-icon { transition: transform 220ms ease, color 180ms; }
-#nav button:hover .nav-icon { transform: translateX(2px); }
+
 .quick-card:hover .ui-icon { transform: translate(1px,-1px); }
 #add:hover .ui-icon { transform: rotate(90deg); }

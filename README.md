@@ -1,14 +1,14 @@
 <p align="center"><img src="assets/icon.png" width="100" alt="Renard et cadenas WordKeep"></p>
 <h1 align="center">WordKeep · ALPHA</h1>
-<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.6.0-alpha.1</p>
+<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.7.0-alpha.1</p>
 
-Un gestionnaire de mots de passe pour ordinateur, en français, avec six styles sombres, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
+Un gestionnaire de mots de passe pour ordinateur, en français, avec neuf styles sombres, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
 
 ![Le nouveau coffre sombre WordKeep — données fictives](docs/images/coffre.jpg)
 
 ## Une mise à jour pensée pour le quotidien
 
-- Six styles illustrés, accessibles dès la connexion via **Style**, ou dans **Réglages & sauvegardes**. Le choix reste sur cet appareil.
+- Neuf styles illustrés, accessibles dès la connexion via **Style**, ou dans **Réglages & sauvegardes**. Le choix reste sur cet appareil.
 - Cliquez trois fois sur le renard pour découvrir ses trois réactions. Chaque paysage est animé, des pétales de sakura aux étoiles filantes. Choisissez **Revoir l’ouverture** dans la galerie de connexion pour rejouer l’animation. Un clic ou une touche permet de la passer.
 - Vue concentrée, aide clavier, indicateur Verr. Maj et retours de chargement.
 
@@ -26,7 +26,7 @@ Un gestionnaire de mots de passe pour ordinateur, en français, avec six styles 
 - Générateur cryptographique, sauvegardes chiffrées, restauration et changement de phrase secrète maîtresse.
 - Filigrane **@guestop89** dans l’application, y compris les fenêtres de détail.
 
-![Galerie des six styles illustrés](docs/images/styles.jpg)
+![Galerie des neuf styles illustrés](docs/images/styles.jpg)
 
 ## Installation
 
@@ -37,15 +37,15 @@ Téléchargez les fichiers depuis les [préversions GitHub](https://github.com/g
 L’installateur `.run` inclut le moteur Electron et ajoute WordKeep ALPHA au menu des applications, sans droits administrateur :
 
 ```bash
-chmod +x WordKeep-0.6.0-alpha.1-linux-x64-installer.run
-./WordKeep-0.6.0-alpha.1-linux-x64-installer.run
+chmod +x WordKeep-0.7.0-alpha.1-linux-x64-installer.run
+./WordKeep-0.7.0-alpha.1-linux-x64-installer.run
 ```
 
 Une AppImage est également proposée. Son lancement direct nécessite FUSE 2 ; privilégiez l’installateur `.run` lorsque FUSE 2 est absent.
 
 ### Windows x64
 
-Utilisez l’installateur `WordKeep-0.6.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
+Utilisez l’installateur `WordKeep-0.7.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
 
 ### Mise à jour depuis 0.1
 

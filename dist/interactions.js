@@ -28,6 +28,7 @@ function stopEffects() {
 }
 
 export function animateLogin() {
+  document.querySelector('main > .scenery')?.classList.add('pan-in');
   play(document.querySelector('.sidebar .brand img'), [
     {transform: 'translateY(3px) rotate(-6deg) scale(.93)'},
     {transform: 'translateY(-2px) rotate(4deg) scale(1.055)', offset: .48},
@@ -40,49 +41,19 @@ export function animateLogin() {
   ], 230);
 }
 
-export function animatePage() {
-  const scenery = document.querySelector('main > .scenery');
-  if (scenery && !reducedMotion()) {
-    scenery.classList.remove('pan-in');
-    // Restart the short scene on page changes only, never on a list re-render.
-    void scenery.offsetWidth;
-    scenery.classList.add('pan-in');
-  }
-  const enter = [
-    {opacity: .68, transform: 'translateY(7px)'},
-    {opacity: 1, transform: 'none'},
-  ];
-  play(document.querySelector('.page-heading'), enter, 210);
-  const horizontal = compactNavigation.matches;
-  play(document.getElementById('nav-marker'), [
-    {scale: '1 1'},
-    {scale: horizontal ? '1.28 1' : '1 1.45', offset: .36},
-    {scale: '1 1'},
-  ], 320, 'ease-in-out');
-  play(document.querySelector('#nav .active .nav-icon path'), [
-    {strokeDasharray: '100', strokeDashoffset: '100'},
-    {strokeDasharray: '100', strokeDashoffset: '0'},
-  ], 420);
-  // render() inserts the new view synchronously after this call.
-  queueMicrotask(() => {
-    const view = document.getElementById('view');
-    if (!view?.offsetWidth) return;
-    play(view, enter, 245);
-    for (const [i, card] of view.querySelectorAll('.stat-card').entries()) {
-      play(card, [
-        {opacity:.62, transform:'translateY(12px) scale(.97)'},
-        {opacity:1, transform:'translateY(-2px)',offset:.74},
-        {opacity:1, transform:'none'}
-      ], 330 + 65 * i, 'ease-in-out');
-    }
-    view.querySelectorAll('.stat-icon').forEach((icon, index) => {
-      play(icon, [
-        {transform: 'scale(.82) rotate(-8deg)'},
-        {transform: 'scale(1.05)', offset: .66},
-        {transform: 'none'},
-      ], 280 + index * 65);
-    });
-  });
+// Move the new page as a single unit. Never retain the previous vault view.
+export function animatePage(previous) {
+  if (!previous || reducedMotion()) return;
+  const tabs = [...document.querySelectorAll('#nav [data-view]')];
+  const from = tabs.findIndex(tab => tab.dataset.view === previous);
+  const to = tabs.findIndex(tab => tab.hasAttribute('aria-current'));
+  if (from < 0 || to < 0 || from === to) return;
+  const distance = Math.sign(to - from) * 16;
+  const axis = compactNavigation.matches ? 'X' : 'Y';
+  play(document.querySelector('.main-content'), [
+    {transform: 'translate' + axis + '(' + distance + 'px)'},
+    {transform: 'none'},
+  ], 270, 'cubic-bezier(.22,.75,.22,1)');
 }
 
 export function animateFavorite(button) {
@@ -118,6 +89,8 @@ function positionMarker() {
   const horizontal = compactNavigation.matches;
   const left = current.offsetLeft + (horizontal ? 8 : 0);
   const top = current.offsetTop + (horizontal ? current.offsetHeight - 3 : 8);
+  marker.style.setProperty('--tab-width', current.offsetWidth + 'px');
+  marker.style.setProperty('--tab-height', current.offsetHeight + 'px');
   marker.style.width = horizontal ? (current.offsetWidth - 16) + 'px' : '3px';
   marker.style.height = horizontal ? '3px' : (current.offsetHeight - 16) + 'px';
   marker.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
@@ -322,7 +295,7 @@ export function initAtmosphere() {
   }, true);
   document.addEventListener('click', event => {
     const button = event.target.closest?.('button');
-    if (!button || button.disabled || button.matches('.favorite-button') || button.closest('.theme-picker')) return;
+    if (!button || button.disabled || button.matches('.favorite-button, #nav [data-view]') || button.closest('.theme-picker')) return;
     if (button.matches('.filter-chip') && !reducedMotion()) {
       // The click handler replaces the chip nodes, so animate their successors.
       const focus = button.matches('.focus-toggle');

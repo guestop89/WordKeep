@@ -363,7 +363,7 @@ function render() {
   $('page-eyebrow').textContent=currentView==='security'?'PRENDRE SOIN DE SES ACCÈS':currentView==='generator'?'UNIQUE, PAR DÉFAUT':'VOTRE VIE NUMÉRIQUE, BIEN GARDÉE';
   $('add').hidden=!sectionNames.includes(currentView);
   for(const section of sectionNames)$('count-'+section).textContent=activeRecords().filter(r=>r.section===section).length;
-  const focused=document.activeElement;const focusLabel=focused?.getAttribute('aria-label');const focusText=focused?.textContent;const v=$('view');v.replaceChildren();updateNav();if(lastRenderedView!==currentView){animatePage();lastRenderedView=currentView;}
+  const focused=document.activeElement;const focusLabel=focused?.getAttribute('aria-label');const focusText=focused?.textContent;const v=$('view');v.replaceChildren();updateNav();if(lastRenderedView!==currentView){animatePage(lastRenderedView);lastRenderedView=currentView;}
   if(sectionNames.includes(currentView))renderList(v);else if(currentView==='generator')renderGenerator(v);else if(currentView==='security')renderSecurity(v);else if(currentView==='trash')renderTrash(v,toolsDeps());else renderSettings(v);
   if(focusLabel||focusText){[...v.querySelectorAll('button')].find(b=>focusLabel?b.getAttribute('aria-label')===focusLabel:b.textContent===focusText)?.focus({preventScroll:true});}
 }

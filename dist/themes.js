@@ -8,10 +8,13 @@ const themes = new Map([
   ['ocean', 'Bleu abyssal'],
   ['pine', 'Forêt de jade'],
   ['astral', 'Nébuleuse'],
+  ['aurora', 'Aurore polaire'],
+  ['kyoto', 'Kyoto vermeil'],
+  ['neon', 'Minuit néon'],
 ]);
 
 function illustration(id) {
-  return ['ember', 'graphite', 'ocean'].includes(id) ? landscape(id) : scene(id);
+  return ['ember', 'graphite', 'ocean', 'aurora', 'kyoto', 'neon'].includes(id) ? landscape(id) : scene(id);
 }
 
 export function applyTheme(value) {
@@ -47,7 +50,9 @@ export function themePicker(select) {
     button.setAttribute('aria-pressed',String(document.documentElement.dataset.theme === id));
     const picture = span('sample');
     picture.setAttribute('aria-hidden','true');
-    picture.append(illustration(id),span('chosen','✓'));
+    const preview = illustration(id);
+    preview.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    picture.append(preview,span('chosen','✓'));
     const dots = span('swatches');
     dots.append(span(''),span(''),span(''));
     button.append(picture,span('theme-name',name),dots);

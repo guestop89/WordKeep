@@ -1,3 +1,11 @@
+# WordKeep 0.7.0-alpha.1
+
+- Le repère et le fond de sélection glissent ensemble entre les onglets. Le contenu défile d’un seul mouvement, dans le sens de la navigation.
+- Trois nouveaux styles rejoignent la galerie. **Aurore polaire** illumine les montagnes et le lac, **Kyoto vermeil** anime les lanternes et les feuilles d’érable, **Minuit néon** dessine une ville rétrofuturiste au coucher du soleil.
+- Le style actuel reste sélectionné. Les réglages de réduction des mouvements restent prioritaires.
+
+Version alpha sans audit indépendant.
+
 # WordKeep 0.6.0-alpha.1
 
 - À l’ouverture, deux lumières convergent autour du renard. Il rejoint le formulaire en suivant un arc. Un clic ou une touche permet de passer la séquence à tout moment.
