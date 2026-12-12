@@ -1,3 +1,13 @@
+# WordKeep 0.6.0-alpha.1
+
+- À l’ouverture, deux lumières convergent autour du renard. Il rejoint le formulaire en suivant un arc. Un clic ou une touche permet de passer la séquence à tout moment.
+- Sur la page de connexion, cliquez sur le renard ou utilisez Entrée ou Espace quand il a le focus. Il alterne entre trois réactions avec des cœurs, des étoiles et des empreintes.
+- Chaque style a ses propres mouvements, des vagues du Bleu abyssal aux lucioles de la Forêt de jade.
+- Après un ajout réussi, une étoile rejoint le compteur des favoris s’il est visible. Une copie réussie déclenche une petite onde lumineuse.
+- La réduction des animations reste disponible dans les réglages. Le verrouillage reste immédiat.
+
+Version alpha sans audit indépendant.
+
 # WordKeep 0.5.0-alpha.1
 
 ## Six styles illustrés

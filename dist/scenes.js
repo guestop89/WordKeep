@@ -46,9 +46,10 @@ function cherry(svg) {
     path(flower, 'M0-10 2-3 9-4 4 1 6 8 0 4-6 8-4 1-9-4-2-3Z', '#a33266', .62);
     dot(flower, 0, 0, 2.4, '#ffe2b6');
   });
-  const drift = group(svg, {class:'drift'});
+  const drift = group(svg, {class:'drift blossom-breeze'});
   [[192,152],[154,263],[194,311],[75,324],[92,57],[206,66],[461,84],[549,252],[584,225],[467,211],[490,299],[601,283],[618,198]].forEach(([x,y],i) => {
-    const petal = path(drift,'M-8 1Q-1-8 7-3L5-1 8 0Q5 6-8 1Z','#ffc0d1',.84);
+    const petals = group(drift, {class:'petal'});
+    const petal = path(petals,'M-8 1Q-1-8 7-3L5-1 8 0Q5 6-8 1Z','#ffc0d1',.84);
     petal.setAttribute('transform','translate('+x+' '+y+') rotate('+(i*41)+') scale('+(.45 + i%3*.23)+')');
   });
 }
@@ -86,11 +87,22 @@ function peaks(svg) {
   path(svg, 'M0 183 93 205 134 196 226 240 358 270 473 198 557 209 640 156V360H0Z', '#285553');
   path(svg, 'M0 208Q84 212 195 241T403 245Q532 203 640 225V270L313 300 0 255Z', '#a7e6cb', .13);
   trees(svg, 252, 37, 39, '#1a4244');
-  const fog = group(svg, {class:'drift'});
+  const fog = group(svg, {class:'drift valley-mist'});
   path(fog, 'M-20 247Q50 235 167 265T398 277Q543 225 670 232L480 263 587 251Q308 337 84 268Z', '#89cebc', .26);
   path(fog, 'M4 197Q43 185 144 194L221 191 119 199Z M433 181Q507 166 601 176L507 177Z M391 303Q463 285 590 282L493 292Z', '#aeecdc', .34);
   trees(svg, 314, 54, 74, '#103437');
   trees(svg, 337, 80, 106, '#092629');
+  // Three drifting clusters make a field of fireflies without animating each dot.
+  for (let i=0; i<3; i++) {
+    const sparks = group(svg,{class:'fireflies swarm-'+i, opacity:0});
+    for (let j=0; j<5; j++) {
+      const x = (j%2 ? 426 : 22) + (i*71+j*53)%175;
+      const y = 156 + (i*47+j*29)%139;
+      dot(sparks,x,y,9,'#a4ffc6',.08);
+      dot(sparks,x,y,4,'#a4ffc6',.25);
+      dot(sparks,x,y,1.8,'#f8ffac');
+    }
+  }
   line(svg,'M158 76q7-2 12 4 4-8 12-9m4 15q5-2 9 2 3-6 8-6m-69-27q5-1 9 3 2-6 8-7', '#b8ede1', 1.5, .76);
 }
 
@@ -112,6 +124,18 @@ function orbit(svg) {
   line(svg, 'M403 183Q548 210 643 37M-8 322Q97 334 210 178', '#c5a6ff', .9, .3);
   line(svg, 'M215 17l-62 32m331 157-42 23m59-36-17 9m125 28-45 24', '#daafff', 1.2, .55);
 
+  // Each streak has a bright head, two layers of trail and a short-lived echo.
+  for (const [x,y,size] of [[292,26,1],[664,142,.76]]) {
+    const anchor = group(svg,{transform:'translate('+x+' '+y+') scale('+size+')'});
+    const meteor = group(anchor,{class:x>640 ? 'meteor echo' : 'meteor',opacity:0});
+    path(meteor,'M-2 -3 L154 -80 L3 3 Z','#c5bdff',.4);
+    path(meteor,'M-1 -1.6 L114 -59 L1 1.6 Z','#ffeafc');
+    dot(meteor,0,0,13,'#c7cfff',.13);
+    dot(meteor,0,0,7,'#c7cfff',.4);
+    dot(meteor,0,0,3,'#ffffff');
+    dot(meteor,27,-10,1.8,'#dfcaff',.9);
+    dot(meteor,38,-24,1.3,'#dfcaff',.8);
+  }
   const rings = group(svg,{transform:'translate(533 112) rotate(-23)'});
   halo(rings,0,0,52,'#b191ff');
   node(rings,'ellipse',{rx:101,ry:20,fill:'none',stroke:'#cfa5ff','stroke-width':5,opacity:.38});
@@ -122,7 +146,8 @@ function orbit(svg) {
   path(rings,'M10-52A53 53 0 1 1-39 36Q49 63 10-52Z','#241e58',.48);
   line(rings,'M-102 0a102 20 0 0 0 204 0','#eec3ff',4,.94);
   line(rings,'M-111 0a111 25 0 0 0 222 0','#d3c7ff',1,.75);
-  dot(rings,-89,15,4,'#ffdea9');
+  const moon=group(rings,{class:'tiny-moon'});
+  dot(moon,-89,15,4,'#ffdea9');
   halo(svg,94,257,32,'#978cff');
   dot(svg,94,257,32,'#4e4386');
   path(svg,'M92 225a32 32 0 1 1-23 52Q113 288 92 225Z','#b496f4');

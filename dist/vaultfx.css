@@ -1,0 +1,69 @@
+/* The trail layer is clipped to the viewport. Local pulses stay inside dialogs. */
+.vault-fx, .vault-fx * { position:absolute; pointer-events:none; display:block; }
+#app > .vault-fx {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:90;
+}
+button.favorite-button, button[data-copy-feedback] { position:relative; }
+button > .vault-fx { top:50%; left:50%; width:0; height:0; z-index:2; }
+.vault-spark-origin, .vault-fx * { top:0; left:0; }
+.vault-fx .vault-ring {
+  width:30px;
+  height:30px;
+  margin:-15px;
+  border:1.5px solid var(--mint);
+  border-radius:50%;
+  box-shadow:0 0 9px var(--orange-dim);
+}
+.vault-fx .vault-spark {
+  width:9px;
+  height:9px;
+  margin:-4.5px;
+  background:var(--mint);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+.vault-fx .vault-spark:nth-child(odd) { background:var(--orange); }
+.vault-fx .vault-star {
+  width:23px;
+  height:23px;
+  margin:-11.5px;
+  background:linear-gradient(145deg,#fff 10%,var(--orange) 65%,var(--end));
+  clip-path:polygon(50% 0,64% 32%,100% 38%,74% 63%,81% 100%,50% 83%,19% 100%,26% 63%,0 38%,36% 32%);
+}
+.vault-fx .vault-tail {
+  width:10px;
+  height:10px;
+  margin:-5px;
+  border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 10px var(--end);
+}
+.vault-fx .vault-tail:nth-child(odd) { background:var(--mint); }
+
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-vault-motion] #app :is(.primary,.quick-card) {
+    position:relative;
+    overflow:hidden;
+  }
+  :root[data-vault-motion] #app :is(.primary,.stat-card,.quick-card)::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(112deg,transparent 30%,#fff2 48%,transparent 65%);
+    transform:translateX(-110%);
+  }
+  :root[data-vault-motion] #app :is(.primary,.stat-card,.quick-card):is(:hover,:focus-visible)::before {
+    animation:vault-sheen 720ms cubic-bezier(.18,.67,.26,1) both;
+  }
+  :root[data-vault-motion] #app .stat-card .stat-icon {
+    transition:rotate 390ms cubic-bezier(.22,1.58,.44,1),scale 260ms ease;
+  }
+  :root[data-vault-motion] #app .stat-card:hover .stat-icon {
+    rotate:-9deg;
+    scale:1.08;
+  }
+}
+@keyframes vault-sheen { to { transform:translateX(110%); } }

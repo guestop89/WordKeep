@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><meta name="description" content="WordKeep, votre coffre local chiffré pour vos mots de passe et identités.">
-<title>WordKeep · ALPHA · @guestop89</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ambience.css"><link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="themes.css"><script type="module" src="app.js"></script>
+<title>WordKeep · ALPHA · @guestop89</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ambience.css"><link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="living.css"><link rel="stylesheet" href="vaultfx.css"><link rel="stylesheet" href="show.css"><script type="module" src="app.js"></script>
 </head>
 <body>
 <div id="gate" class="gate">
@@ -16,7 +16,7 @@
     <circle cx="7.5" cy="12" r="1"/><circle cx="10.5" cy="7.9" r="1"/><circle cx="15.7" cy="8.7" r="1"/>
   </svg>Style
 </button></div>
-<div class="welcome-copy"><span class="eyebrow">VOTRE VIE NUMÉRIQUE, BIEN GARDÉE</span><h1>Gardez vos secrets.<br><span>Gardez le contrôle.</span></h1><p>Un espace calme pour vos comptes.<br>Un coffre local pour ce qui compte.</p><div class="stage"><div class="scenery" aria-hidden="true"></div><div class="hero-emblem">
+<div class="welcome-copy"><span class="eyebrow">VOTRE VIE NUMÉRIQUE, BIEN GARDÉE</span><h1>Gardez vos secrets.<br><span>Gardez le contrôle.</span></h1><p>Un espace calme pour vos comptes.<br>Un coffre local pour ce qui compte.</p><div class="stage"><div class="scenery" aria-hidden="true"></div><div class="hero-emblem" tabindex="0" role="button" aria-label="Jouer avec le renard">
   <svg class="hero-insignia" viewBox="0 0 360 236" role="img" aria-labelledby="insignia-title">
     <title id="insignia-title">Le renard de WordKeep protège le coffre</title>
     <defs>
@@ -36,6 +36,9 @@
         <stop stop-color="#fff5ce"/><stop offset=".22" stop-color="#ffd183" stop-opacity=".72"/>
         <stop offset="1" stop-color="#ff925d" stop-opacity="0"/>
       </radialGradient>
+      <path id="heart" d="M0 7C-19-4-6-13 0-5 6-13 19-4 0 7Z"/>
+      <path id="star" d="M0-9 2.7-3 9-2 4 2 5 9 0 5-5 9-4 2-9-2-2.7-3Z"/>
+      <path id="paw" d="M-6 4Q0-8 6 4Q8 9 0 7Q-8 9-6 4 M-9 0a2.1 3 0 1 1 4-2a2.1 3 0 1 1-4 2 M-5-6a2.1 3 0 1 1 4 0a2.1 3 0 1 1-4 0 M1-6a2.1 3 0 1 1 4 0a2.1 3 0 1 1-4 0 M5-2a2.1 3 0 1 1 4 2a2.1 3 0 1 1-4-2"/>
       <path id="glint" d="M0 -6 Q.7 -.7 5 0 Q.7 .7 0 6 Q-.7 .7 -5 0 Q-.7 -.7 0 -6Z"/>
       <radialGradient id="wk-shadow">
         <stop stop-color="#05080e" stop-opacity=".6"/><stop offset="1" stop-color="#05080e" stop-opacity="0"/>
@@ -70,6 +73,11 @@
     <ellipse cx="180" cy="205" rx="62" ry="8" fill="url(#wk-shadow)"/>
     <g transform="translate(90 20) scale(1.5)">
       <g class="hero-fox">
+        <g class="fox-tail">
+          <path d="M51 98 Q108 123 119 83 C124 58 110 50 126 27 C88 37 94 71 81 83 Q74 94 51 98Z" fill="url(#wk-copper)" stroke="#ffcd9a" stroke-width=".8"/>
+          <path d="M126 27 Q118 38 118 53 L112 49 108 60 105 53 99 59 Q104 36 126 27" fill="#ffead2"/>
+          <path d="M113 70 Q112 106 75 102 Q104 98 113 70" fill="#a54336"/>
+        </g>
         <g class="fox-head">
           <path d="M17 13 46 29Q60 24 74 29L103 13 98 70Q88 96 60 108 32 96 22 70Z" fill="url(#wk-copper)" stroke="#ffbb85" stroke-width=".7" stroke-linejoin="round"/>
           <g class="fox-ear-left"><g class="ear-inlay-left"><path d="m25 24 18 17-17 12Z" fill="#723d34"/><path d="m28 30 10 10-10 7" fill="none" stroke="#cb7e5d" stroke-width="1"/></g></g>
@@ -87,6 +95,13 @@
           <rect x="35.5" y="58.5" width="49" height="35" rx="8" fill="none" stroke="#a9b5b4" stroke-opacity=".22" stroke-width=".7"/>
           <g fill="none" stroke="#e1ae78" stroke-width=".75" stroke-linecap="round" opacity=".55"><path d="M40 66v-2h3m37 22v2h-3M40 84h3m34-17h3"/></g>
           <circle class="lock-light" cx="60" cy="76" r="20" fill="url(#wk-light)"/>
+          <g class="fox-smile">
+            <g fill="#ff8b99"><ellipse cx="44" cy="80" rx="4" ry="2.1"/><ellipse cx="76" cy="80" rx="4" ry="2.1"/></g>
+            <g fill="none" stroke="#fff9dd" stroke-width="2.6" stroke-linecap="round">
+              <path d="M44 74 Q48 66 52 74 M68 74 Q72 66 76 74"/>
+              <path d="M54 80 Q57 85 60 80 Q63 85 66 80" stroke-width="2"/>
+            </g>
+          </g>
           <g class="fox-keyhole" fill="#f3bf80" stroke-linecap="round"><circle cx="60" cy="73" r="5"/><path d="M60 75v9" stroke="#f3bf80" stroke-width="5"/></g>
         </g>
       </g>
@@ -94,21 +109,31 @@
     </g>
   </svg>
 </div></div><div class="welcome-note"><span class="note-icon">◇</span><div><b>Chiffré ici. Conservé ici.</b><p>AES-256-GCM · Aucun secret transmis à un serveur.</p></div></div></div>
-<small>WORDKEEP 0.5.0-alpha.1 <span>CONÇU PAR @GUESTOP89</span></small>
+<small>WORDKEEP 0.6.0-alpha.1 <span>CONÇU PAR @GUESTOP89</span></small>
 </section>
 <section class="gate-form"><div class="local-badge"><span class="local-dot"></span> COFFRE LOCAL CHIFFRÉ</div><h2 id="gate-title">Bienvenue chez vous.</h2><p id="gate-description">Créez votre coffre avec une phrase secrète que vous seul connaissez.</p>
 <form id="unlock-form"><label for="master">Phrase secrète maîtresse</label><div class="input-action"><input id="master" type="password" autocomplete="new-password" minlength="16" maxlength="1024" required placeholder="Au moins 16 caractères"><button type="button" id="show-master" aria-label="Afficher la phrase secrète">Voir</button></div><div id="confirm-row"><label for="confirm-master">Confirmez votre phrase secrète</label><input id="confirm-master" type="password" autocomplete="new-password" maxlength="1024" placeholder="Une seconde fois, pour être sûr"><p class="hint">Choisissez une longue phrase unique. En cas d’oubli, aucune récupération n’est possible.</p></div><p id="gate-error" class="error" role="alert"></p><button class="primary full" id="unlock-submit">Créer mon coffre</button></form>
 <button id="gate-import" class="text-button">Restaurer une sauvegarde chiffrée</button><div class="notice">Vos données restent sur cet appareil. Exportez une sauvegarde chiffrée pour les conserver ailleurs. Effacer les données de l’application efface aussi le coffre.</div><p class="subtle">Version Alpha sans audit indépendant. Pour des secrets critiques, privilégiez un gestionnaire reconnu et audité.</p></section>
 </div>
 <div id="opening" aria-hidden="true" hidden>
-  <svg viewBox="0 0 360 236"><use href="#crest"/><circle class="trace" cx="180" cy="114" r="107" pathLength="1" fill="none" stroke="url(#tide-colors)" stroke-width="1.5"/></svg>
-  <div><b>Word<span>Keep</span></b><small>Bienvenue</small></div>
+  <svg viewBox="0 0 360 236"><g class="vortex" fill="none" stroke-linecap="round">
+    <g class="streaks">
+      <path d="M25 114A155 155 0 0 1 180 -41" stroke="url(#tide-colors)" stroke-width="1.8"/>
+      <path d="M335 114A155 155 0 0 1 180 269" stroke="url(#tide-colors)" stroke-width="1.8"/>
+      <path d="M39 114A141 141 0 0 1 180 -27 M321 114A141 141 0 0 1 180 255" stroke="var(--mint)" opacity=".6" stroke-dasharray="1 9" stroke-width="2"/>
+      <circle cx="180" cy="-41" r="20" fill="url(#wk-light)"/><circle cx="180" cy="269" r="20" fill="url(#wk-light)"/>
+      <use href="#glint" x="180" y="-41" fill="white"/><use href="#glint" x="180" y="269" fill="white"/>
+    </g>
+    <circle class="shock" cx="180" cy="114" r="103" stroke="var(--orange)" stroke-width=".8"/>
+    <circle class="shock echo" cx="180" cy="114" r="103" stroke="var(--mint)" stroke-dasharray="2 7" stroke-width="2"/>
+  </g><use class="arrival" href="#crest"/><circle class="trace" cx="180" cy="114" r="107" pathLength="1" fill="none" stroke="url(#tide-colors)" stroke-width="1.5"/></svg>
+  <div><b><i>W</i><i>o</i><i>r</i><i>d</i><span><i>K</i><i>e</i><i>e</i><i>p</i></span></b><small>Bienvenue</small></div>
   <i class="scenery" aria-hidden="true"></i>
 </div>
 <div id="app" hidden>
-<aside class="sidebar"><div class="brand"><img src="logo.svg" alt=""><b>WordKeep<span>COFFRE PERSONNEL · ALPHA</span></b></div><div class="nav-label">VOS COMPTES</div><nav id="nav" aria-label="Navigation principale"><i id="nav-marker" aria-hidden="true"></i><button data-view="vault" class="active"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4z M8 5V3h8v2 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M12 9V7m0 8v2m-5-5h2m6 0h2"/></svg><span>Comptes importants</span><em id="count-vault">0</em></button><button data-view="real"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Comptes secondaires</span><em id="count-real">0</em></button><button data-view="test"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18l-2 12-7 4-7-4z M7 10l3 2m4 0 3-2"/></svg><span>Comptes jetables</span><em id="count-test">0</em></button><div class="nav-label">BOÎTE À OUTILS</div><button data-view="generator"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 7 8 8-7 1-8 9-1-8-8-9 7-1 8-8 M18 2v6m-3-3h6 M19 16v4m-2-2h4"/></svg><span>Générateur</span></button><button data-view="security"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><span>Bilan de sécurité</span></button><button data-view="settings"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10 M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg><span>Réglages & sauvegardes</span></button></nav><div class="sidebar-bottom"><div class="local-info"><span class="local-dot"></span><b>Vos secrets restent ici</b><p>Chiffrés sur cet appareil.<br>Sous votre contrôle.</p></div><button id="lock" class="lock-button"><span aria-hidden="true">▣</span> Verrouiller le coffre <span class="kbd">Ctrl ⇧ L</span></button><div class="sidebar-version">v0.5.0-alpha.1</div></div></aside>
+<aside class="sidebar"><div class="brand"><img src="logo.svg" alt=""><b>WordKeep<span>COFFRE PERSONNEL · ALPHA</span></b></div><div class="nav-label">VOS COMPTES</div><nav id="nav" aria-label="Navigation principale"><i id="nav-marker" aria-hidden="true"></i><button data-view="vault" class="active"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4z M8 5V3h8v2 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M12 9V7m0 8v2m-5-5h2m6 0h2"/></svg><span>Comptes importants</span><em id="count-vault">0</em></button><button data-view="real"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Comptes secondaires</span><em id="count-real">0</em></button><button data-view="test"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18l-2 12-7 4-7-4z M7 10l3 2m4 0 3-2"/></svg><span>Comptes jetables</span><em id="count-test">0</em></button><div class="nav-label">BOÎTE À OUTILS</div><button data-view="generator"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 7 8 8-7 1-8 9-1-8-8-9 7-1 8-8 M18 2v6m-3-3h6 M19 16v4m-2-2h4"/></svg><span>Générateur</span></button><button data-view="security"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><span>Bilan de sécurité</span></button><button data-view="settings"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10 M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg><span>Réglages & sauvegardes</span></button></nav><div class="sidebar-bottom"><div class="local-info"><span class="local-dot"></span><b>Vos secrets restent ici</b><p>Chiffrés sur cet appareil.<br>Sous votre contrôle.</p></div><button id="lock" class="lock-button"><span aria-hidden="true">▣</span> Verrouiller le coffre <span class="kbd">Ctrl ⇧ L</span></button><div class="sidebar-version">v0.6.0-alpha.1</div></div></aside>
 <main><div class="scenery" aria-hidden="true"></div><header><div class="breadcrumb">Espace personnel <span class="header-slash">/</span> <b id="breadcrumb">Comptes importants</b></div><div class="header-right"><button id="global-search" class="command-search" type="button" aria-label="Rechercher dans tous les comptes"><span aria-hidden="true">⌕</span><span>Rechercher un compte…</span><span class="kbd">Ctrl K</span></button><span class="status-pill"><span class="local-dot"></span> Coffre ouvert</span><button id="header-lock" class="icon-button header-lock" type="button" aria-label="Verrouiller le coffre" title="Verrouiller le coffre">▣</button></div></header>
-<div class="main-content"><div class="page-heading"><div><span class="eyebrow" id="page-eyebrow">VOS ACCÈS, SOUS VOTRE CONTRÔLE</span><h1 id="page-title">Comptes importants</h1><p id="page-description">Vos accès essentiels, réunis dans votre coffre chiffré.</p></div><button id="add" class="primary"><span aria-hidden="true">＋</span> Ajouter un accès</button></div><div id="view"></div><footer><span>◇ &nbsp; Chiffré sur votre appareil</span><span>WordKeep · 0.5.0-alpha.1</span></footer></div></main>
+<div class="main-content"><div class="page-heading"><div><span class="eyebrow" id="page-eyebrow">VOS ACCÈS, SOUS VOTRE CONTRÔLE</span><h1 id="page-title">Comptes importants</h1><p id="page-description">Vos accès essentiels, réunis dans votre coffre chiffré.</p></div><button id="add" class="primary"><span aria-hidden="true">＋</span> Ajouter un accès</button></div><div id="view"></div><footer><span>◇ &nbsp; Chiffré sur votre appareil</span><span>WordKeep · 0.6.0-alpha.1</span></footer></div></main>
 </div>
 <dialog id="theme-dialog" aria-labelledby="theme-title">
   <div class="dialog-heading">

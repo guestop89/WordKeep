@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 const {assetPath,allowedExternal,denyWebPermissions,CSP}=createRequire(import.meta.url)('../electron/policy.cjs');
 test('custom protocol serves only bundled assets',()=>{
  assert.equal(assetPath('wordkeep://app/index.html'),'index.html');
- for (const asset of ['themes.js','themes.css','scenes.js','landscapes.js']) assert.equal(assetPath('wordkeep://app/' + asset), asset);
+ for (const asset of ['themes.js','themes.css','living.css','vaultfx.css','vaultfx.js','show.css','scenes.js','landscapes.js']) assert.equal(assetPath('wordkeep://app/' + asset), asset);
  for(const value of ['https://app/index.html','wordkeep://evil/app.js','wordkeep://app/../package.json','wordkeep://app/%2e%2e/package.json','wordkeep://app/package.json','wordkeep://user@app/app.js','wordkeep://app/app.js?secret=x'])assert.equal(assetPath(value),null);
 });
 test('external opening rejects local and executable URLs, validates explicit destinations',()=>{
