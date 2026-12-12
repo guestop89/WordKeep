@@ -44,6 +44,16 @@ export function animatePage() {
     {opacity: 1, transform: 'none'},
   ];
   play(document.querySelector('.page-heading'), enter, 210);
+  const horizontal = compactNavigation.matches;
+  play(document.getElementById('nav-marker'), [
+    {scale: '1 1'},
+    {scale: horizontal ? '1.28 1' : '1 1.45', offset: .36},
+    {scale: '1 1'},
+  ], 320, 'ease-in-out');
+  play(document.querySelector('#nav .active .nav-icon path'), [
+    {strokeDasharray: '100', strokeDashoffset: '100'},
+    {strokeDasharray: '100', strokeDashoffset: '0'},
+  ], 420);
   // render() inserts the new view synchronously after this call.
   queueMicrotask(() => {
     const view = document.getElementById('view');
@@ -60,11 +70,17 @@ export function animatePage() {
 }
 
 export function animateFavorite(button) {
+  const added = button?.getAttribute('aria-pressed') === 'true';
   play(button?.querySelector('svg'), [
     {transform: 'scale(1)'},
-    {transform: 'scale(1.18) rotate(-7deg)', offset: 0.45},
+    {transform: added ? 'scale(1.32) rotate(-15deg)' : 'scale(.76) rotate(9deg)', offset: .33},
+    {transform: added ? 'scale(.96) rotate(4deg)' : 'scale(1.04)', offset: .7},
     {transform: 'scale(1)'},
-  ], 180);
+  ], 350, 'ease-in-out');
+  play(document.querySelector('.cards .stat-card:nth-child(2) strong'), [
+    {opacity: .6, transform: added ? 'translateY(4px)' : 'translateY(-4px)'},
+    {opacity: 1, transform: 'none'},
+  ], 250);
 }
 
 export function copyFeedback(button, success = true) {
@@ -124,6 +140,7 @@ export function initAtmosphere() {
   function updateAmbient() {
     const canAnimate = !document.hidden && document.hasFocus() && !reducedMotion();
     root.dataset.ambient = canAnimate && !gate.hidden ? 'active' : 'paused';
+    if (root.dataset.ambient === 'paused') settleHead();
     if (!canAnimate) stopEffects();
     else {
       for (const [element, effect] of activeEffects) {
@@ -139,22 +156,57 @@ export function initAtmosphere() {
   function listenWithEars(direction) {
     if (root.dataset.ambient !== 'active') return;
     play(leftEar, [
-      {transform: 'none'}, {transform: 'rotate(' + (-4 + direction) + 'deg)', offset: .42}, {transform: 'none'},
-    ], 310);
+      {transform: 'none'}, {transform: 'rotate(' + (-7 + direction) + 'deg)', offset: .37},
+      {transform: 'rotate(1.5deg)', offset: .74}, {transform: 'none'},
+    ], 420, 'ease-in-out');
     play(rightEar, [
-      {transform: 'none'}, {transform: 'rotate(' + (4 + direction) + 'deg)', offset: .52}, {transform: 'none'},
-    ], 360);
+      {transform: 'none'}, {transform: 'rotate(' + (7 + direction) + 'deg)', offset: .47},
+      {transform: 'rotate(-1.5deg)', offset: .79}, {transform: 'none'},
+    ], 490, 'ease-in-out');
   }
 
-  // Respond once on entry, without following the cursor or observing typed characters.
+  // Only react inside the illustration. Independent translate and rotate leave
+  // the breathing loop and the short nod free to run without visible resets.
+  let tiltFrame = 0;
+  function settleHead() {
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    head.style.removeProperty('translate');
+    head.style.removeProperty('rotate');
+  }
+  function tilt({clientX, clientY, pointerType}) {
+    if (pointerType === 'touch' || root.dataset.ambient !== 'active') return;
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = requestAnimationFrame(() => {
+      tiltFrame = 0;
+      const rect = emblem.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (clientX - rect.left) / rect.width * 2 - 1;
+      const y = (clientY - rect.top) / rect.height * 2 - 1;
+      if (Math.abs(x) > 1 || Math.abs(y) > 1) return settleHead();
+      head.style.translate = (x * 4).toFixed(1) + 'px ' + (y * 3).toFixed(1) + 'px';
+      head.style.rotate = (x * 5).toFixed(1) + 'deg';
+    });
+  }
   emblem.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch' || root.dataset.ambient !== 'active') return;
     const rect = emblem.getBoundingClientRect();
     const direction = event.clientX < rect.left + rect.width / 2 ? -1 : 1;
-    play(head, [
-      {transform: 'none'}, {transform: 'rotate(' + (direction * 3) + 'deg)', offset: .52}, {transform: 'none'},
-    ], 410);
+    tilt(event);
     listenWithEars(direction);
+  });
+  emblem.addEventListener('pointermove', tilt, {passive: true});
+  emblem.addEventListener('pointerleave', settleHead);
+  emblem.addEventListener('pointercancel', settleHead);
+  emblem.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || root.dataset.ambient !== 'active') return;
+    play(head, [
+      {transform: 'none'},
+      {transform: 'translateY(2px) scale(1.025,.95)', offset: .24},
+      {transform: 'translateY(-5px) scale(.99,1.04)', offset: .56},
+      {transform: 'none'},
+    ], 500, 'ease-in-out');
+    listenWithEars(0);
   });
   gate.addEventListener('focusin', event => {
     if (event.target.matches('#master, #confirm-master')) listenWithEars(0);
@@ -181,7 +233,7 @@ export function initAtmosphere() {
   }).observe(gate, {attributes: true, attributeFilter: ['hidden', 'data-phase']});
   new MutationObserver(updateAmbient).observe(root, {attributes: true, attributeFilter: ['data-motion']});
   motionPreference.addEventListener('change', updateAmbient);
-  window.addEventListener('blur', () => { root.dataset.ambient = 'paused'; stopEffects(); });
+  window.addEventListener('blur', () => { root.dataset.ambient = 'paused'; settleHead(); stopEffects(); });
   window.addEventListener('focus', updateAmbient);
   document.addEventListener('visibilitychange', updateAmbient);
 
@@ -191,13 +243,26 @@ export function initAtmosphere() {
     if (!(dialog instanceof HTMLDialogElement)) return;
     if (!dialog.open) { activeEffects.get(dialog)?.cancel(); return; }
     play(dialog, [
-      {opacity: .84, transform: 'translateY(5px) scale(.995)'},
+      {opacity: .7, transform: 'translateY(9px) scale(.98)'},
       {opacity: 1, transform: 'none'},
-    ], 155);
+    ], 205);
   }, true);
   document.addEventListener('click', event => {
     const button = event.target.closest?.('button');
-    if (!button || button.disabled || button.matches('.favorite-button')) return;
+    if (!button || button.disabled || button.matches('.favorite-button') || button.closest('.theme-picker')) return;
+    if (button.matches('.filter-chip') && !reducedMotion()) {
+      // The click handler replaces the chip nodes, so animate their successors.
+      const focus = button.matches('.focus-toggle');
+      requestAnimationFrame(() => {
+        if (!gate.hidden) return;
+        const selected = document.querySelector(focus ? '.focus-toggle' : '.filter-chip.active:not(.focus-toggle)');
+        play(selected, [
+          {transform: 'scale(.95)'}, {transform: 'scale(1.025)', offset: .54}, {transform: 'none'},
+        ], 240);
+        const target = focus ? document.querySelector('#view > .panel') : selected?.parentElement.nextElementSibling;
+        play(target, [{opacity: .8, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], 180);
+      });
+    }
     const icon = button.querySelector('svg, .nav-icon');
     if (icon) play(icon, [
       {transform: 'scale(.9)'}, {transform: 'scale(1.035)', offset: .62}, {transform: 'none'},
@@ -207,12 +272,18 @@ export function initAtmosphere() {
   welcomeOnce(emblem, gate);
 }
 
+export function replayWelcome() {
+  const gate = document.getElementById('gate');
+  if (gate.hidden || !document.getElementById('opening').hidden) return;
+  welcomeOnce(gate.querySelector('.hero-emblem'), gate);
+}
+
 // Presentational only. No timer, input capture or dependency on vault state.
 function welcomeOnce(emblem, gate) {
   const opening = document.getElementById('opening');
   if (!opening || document.hidden || reducedMotion() || !emblem.offsetWidth) return;
   opening.hidden = false;
-  const logo = opening.querySelector('svg');
+  const logo = opening.querySelector(':scope > svg');
   const from = logo.getBoundingClientRect();
   const to = emblem.querySelector('svg').getBoundingClientRect();
   const x = to.x + to.width / 2 - from.x - from.width / 2;
@@ -225,7 +296,7 @@ function welcomeOnce(emblem, gate) {
     {opacity: 1, transform: 'scale(1)', offset: .55, easing},
     {opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')'},
   ], {duration: 1210, fill:'forwards'});
-  const label = opening.querySelector('div').animate([
+  const label = opening.querySelector(':scope > div').animate([
     {opacity: 0, transform: 'translateY(7px)'},
     {opacity: 1, transform: 'none', offset: .42},
     {opacity: 1, transform: 'none', offset: .74},

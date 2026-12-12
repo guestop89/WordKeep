@@ -1,104 +1,24 @@
-/* Graphite surfaces, amber hardware and a fine engraved dial. */
+/* Shared layout and interaction rules. The six palettes live in themes.css. */
 :root {
-  --bg: #121316;
-  --surface: #1b1c20;
-  --surface-raised: #24252a;
-  --navy: #151619;
-  --ink: #f2efeb;
-  --muted: #b6b3b0;
-  --faint: #969491;
-  --orange: #f2a271;
-  --orange-hover: #ffba8d;
   --line: #ffffff15;
   --green: #9bd5b9;
   --panel-edge: inset 0 1px 0 #ffffff06, 0 9px 24px #07080a24;
 }
-
-body { background-color: var(--bg); }
-
-.gate {
-  background:
-    radial-gradient(ellipse at 92% 10%, #292320 0%, transparent 46%),
-    #171719;
-}
-.welcome {
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 16% 35%, #40302a55, transparent 62%),
-    linear-gradient(147deg, #242124 2%, #1b1c21 57%, #17181b 100%);
-}
-.welcome::before {
-  inset: 0;
-  width: auto;
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(90deg, #f8c39612 1px, transparent 1px),
-    linear-gradient(#f8c39612 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(130deg, #000b 0%, #0003 28%, transparent 50%, #0007 100%);
-}
-.welcome h1 { color: #fbf3eb; }
-.welcome h1 > span { color: #b9a799; }
+.welcome { isolation:isolate; }
+.sidebar .brand b { letter-spacing:-.04em; }
+input::placeholder, textarea::placeholder { color:var(--faint); }
+.quick-card:hover { transform:none; }
 .welcome-copy > p,
 .welcome-note p,
 .gate-form > p { color: var(--muted); }
 .gate-form .subtle,
 .welcome small { color: var(--faint); }
-.gate-form .notice {
-  background: #d3a58008;
-  border-color: #b68b6933;
-  color: #cac0b7;
-}
 .gate-form h2 { letter-spacing: -.035em; }
-
-#app main {
-  min-height: 100dvh;
-  background:
-    radial-gradient(circle at 100% -180px,
-      transparent 258px, #d29e791b 259px, transparent 260px,
-      transparent 273px, #d29e7910 274px, transparent 275px,
-      transparent 326px, #d29e7914 327px, transparent 328px,
-      transparent 370px, #d29e790c 371px, transparent 372px),
-    radial-gradient(ellipse 75% 335px at 90% 0%, #69483526, transparent 85%),
-    var(--bg);
-}
-.sidebar {
-  background:
-    linear-gradient(170deg, #2c262326 0%, transparent 32%),
-    var(--navy);
-  border-color: #f8dbc017;
-}
-.sidebar .brand b { letter-spacing: -.04em; }
-#app main > header { background: #18181ae0; }
-.command-search,
-input:not([type="range"], [type="checkbox"], [type="file"]),
-textarea,
-select {
-  background-color: #16171a;
-  border-color: #404044;
-  color: var(--ink);
-}
-input::placeholder, textarea::placeholder { color: #99989b; }
-#nav button.active {
-  color: #ffd2b2;
-  background: linear-gradient(95deg, #bb74442d, #bb74440a);
-  border-color: #e8ad7b38;
-}
-#nav button.active .nav-icon { color: #ffb985; }
-#nav button.active em { background: #e9ad7e1b; color: #f4bf95; }
-.nav-label,
-.brand b > span { color: #a39b95; }
-.eyebrow { color: #cbb09b; }
 .page-heading h1,
 .security-summary h2 { letter-spacing: -.042em; }
 .page-heading p, .panel-subtitle, .panel-body > p { color: var(--muted); }
 
 .panel, .stat-card, .security-summary, .security-item, .quick-card, dialog {
-  background: linear-gradient(152deg, #202126, #1a1b1e 74%);
-  border-color: var(--line);
   box-shadow: var(--panel-edge);
 }
 .panel-head {
@@ -108,93 +28,35 @@ input::placeholder, textarea::placeholder { color: #99989b; }
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
 }
-.stat-card .stat-label { color: #d1cbc5; }
-.stat-card small, .security-item small, .row-meta { color: #aaa5a1; }
 .stat-icon,
 .stat-card:nth-child(2) .stat-icon,
 .stat-card:nth-child(3) .stat-icon {
   border-radius: 11px;
 }
 .table-head {
-  background: #151619;
-  color: #aba7a2;
   letter-spacing: .085em;
 }
 .quick-card, .record-row, .search-result {
   transition: background-color 140ms, border-color 140ms;
 }
-.quick-card:hover, .record-row:hover, .search-result:hover {
-  border-color: #e3b18a38;
-  background-color: #272627;
-}
-.quick-card:hover {
-  background: #292728;
-  transform: none;
-}
-.record-row:focus-within { background-color: #302925; }
-.search-current, .global-results .record-row:focus-within {
-  outline-color: #e5ab7d;
-  background-color: #302925;
-}
-
-.primary {
-  background: linear-gradient(#fac098, #efa16d);
-  border: 1px solid #ffc69c;
-  box-shadow: inset 0 1px 0 #ffffff47, 0 2px 6px #0003;
-  color: #2a1c13;
-}
-.primary:hover { background: linear-gradient(#ffd1ac, #f5ad7b); }
-.secondary, .icon-button, .filter-chip { background-color: #232428; }
-.filter-chip.active, .security-item.active {
-  background: #312821;
-  border-color: #d9a78068;
-  color: #f5c29d;
-}
 .primary:active:not(:disabled), .secondary:active:not(:disabled) {
   box-shadow: inset 0 1px 3px #0004;
 }
 button:focus-visible, a:focus-visible {
-  outline-color: #ffc499;
   outline-offset: 3px;
-}
-input:focus-visible, textarea:focus-visible, select:focus-visible {
-  border-color: #f2ab78;
-  box-shadow: 0 0 0 3px #eea97624;
-}
-
-.empty { background: radial-gradient(ellipse 205px 110px at 50% 34%, #b0784e0e, transparent); }
-.empty .empty-icon {
-  color: #f6b27e;
-  background: linear-gradient(145deg, #3b2e26, #242124);
-  border-color: #bd916636;
-  box-shadow: inset 0 1px 0 #f7ceac11, 0 0 0 5px #c08b5d08;
 }
 .empty p { color: var(--muted); }
 .generated {
-  background: #141518;
-  color: #f2c39f;
   border: 1px solid #655143;
-  box-shadow: inset 3px 0 0 #b27b53;
   font-variant-ligatures: none;
   user-select: all;
 }
 dialog {
-  border-color: #494447;
   box-shadow: inset 0 1px 0 #fff1, 0 22px 65px #0008;
 }
 dialog::backdrop {
   background: #08090bd9;
   backdrop-filter: none;
-}
-#toast, .watermark {
-  background-color: #202023;
-  border-color: #47403c;
-}
-.watermark, .watermark > span { color: #aca49e; }
-
-@media (max-width: 760px) {
-  #app main { background-size: auto; }
-  .welcome::before { background-size: 32px 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .primary:active, .secondary:active { transform: none; }
@@ -268,77 +130,10 @@ dialog::backdrop {
 .focus-toggle { margin-left: auto; }
 @media (max-width: 760px) { .focus-toggle { margin-left: 0; } }
 
-/* Night palette — copper actions, sea glass, periwinkle. */
-:root {
-  --bg: #10131e;
-  --navy: #121725;
-  --surface: #1b2031;
-  --surface-raised: #262c40;
-  --muted: #b6bed2;
-  --faint: #99a4bd;
-  --mint: #88e0ce;
-  --iris: #b6abff;
-  --section: #ffb087;
-}
-.gate {
-  background: radial-gradient(ellipse at 100% 0, #34325566, transparent 54%), #121521;
-}
-.welcome {
-  background:
-    radial-gradient(ellipse at 3% 60%, #25525c77, transparent 55%),
-    radial-gradient(ellipse at 86% 60%, #55395877, transparent 58%),
-    linear-gradient(155deg,#21283d,#111422 85%);
-}
-.welcome::before { background-size: 46px 46px; }
-.tides {
-  position: absolute;
-  top: 57%;
-  left: 0;
-  width: 100%;
-  height: 36%;
-  transform: translateY(-50%);
-  opacity: .39;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, black, #0002 46%, #0002 54%, black);
-}
-.welcome h1 > span {
-  color: transparent;
-  background: linear-gradient(100deg, #93e8da, #bdb4ff 56%, #ffc1af);
-  background-clip: text;
-}
-.welcome .eyebrow, .local-badge { color: var(--mint); }
-.gate-form .notice { background: #afa5ff09; border-color: #b4a9ff30; color: #c6c8dd; }
-.gate-form h2 { color: #fcf9ff; }
-.command-search, input:not([type="range"], [type="checkbox"], [type="file"]), textarea, select {
-  background-color: #101422;
-  border-color: #414961;
-}
-.primary {
-  background: linear-gradient(108deg,#ffbf89,#ffa886 57%,#fb9b9e);
-  border-color: #ffcba655;
-  box-shadow: inset 0 1px 0 #fff4, 0 5px 18px #ee846818;
-}
-.primary:hover { background: linear-gradient(108deg,#ffcd96,#ffb18e 57%,#ffadb2); }
-#app main {
-  background:
-    repeating-radial-gradient(ellipse 290px 220px at 90% -108px,
-      transparent 0 22px, #b6afff10 23px, transparent 24px 32px, transparent 33px),
-    radial-gradient(ellipse 58% 360px at 89% 0, #38305699, transparent),
-    radial-gradient(ellipse 62% 350px at 14% 0, #28435460, transparent), var(--bg);
-  background-size: 100% 270px, auto, auto, auto;
-  background-repeat: no-repeat;
-}
-#app main > header { background: #121626ee; }
-.sidebar { background: linear-gradient(165deg, #1d2538, var(--navy) 54%,#19192b); }
-.panel, .security-summary, .security-item, .quick-card, dialog {
-  background: linear-gradient(132deg, #202538, #191e2f 80%);
-}
-.table-head, .generated { background: #131726; }
 .stat-card {
   --tone: var(--section);
   position: relative;
   overflow: hidden;
-  background: linear-gradient(115deg, color-mix(in srgb,var(--tone) 10%,#191f30), #1a1f30);
   border-color: color-mix(in srgb,var(--tone) 19%, transparent);
 }
 .stat-card:nth-child(2) { --tone: var(--mint); }
@@ -358,19 +153,8 @@ dialog::backdrop {
   background-color: color-mix(in srgb,var(--tone) 8%,transparent);
   border-color: color-mix(in srgb,var(--tone) 17%,transparent);
 }
-.stat-card small, .row-meta, .table-head, .nav-label, .brand b > span { color: #a7b0c9; }
-.stat-card .stat-label { color: #d3d9ec; }
-.secondary, .icon-button, .help-button, .filter-chip { background-color: #272d41; }
-.quick-card:hover, .record-row:hover, .search-result:hover { background: #292e46; }
-.filter-chip.active, .security-item.active, .record-row:focus-within, .search-current {
-  background: #34304c;
-  border-color: #bbacfb66;
-  color: #dfd6ff;
-}
 #app:has(.active[data-view="real"]), #app:has(.active[data-view="security"]) { --section: var(--mint); }
 #app:has(.active[data-view="test"]), #app:has(.active[data-view="generator"]) { --section: var(--iris); }
-#app:has(.active[data-view="settings"]) { --section: #91caff; }
-#app:has(.active[data-view="trash"]) { --section: #ffabb7; }
 #page-eyebrow, #nav button.active, #nav button.active .nav-icon, #nav button.active em { color: var(--section); }
 #nav button.active {
   background: linear-gradient(100deg, color-mix(in srgb,var(--section) 16%, transparent), transparent);
@@ -394,5 +178,3 @@ dialog::backdrop {
 #nav button:hover .nav-icon { transform: translateX(2px); }
 .quick-card:hover .ui-icon { transform: translate(1px,-1px); }
 #add:hover .ui-icon { transform: rotate(90deg); }
-@media (max-width:760px) { .tides { display:none; } }
-@media (forced-colors:active) { .welcome h1 > span { color: CanvasText; } }

@@ -24,25 +24,40 @@
 .fox-ear-left, .ear-inlay-left { transform-origin: 70% 90%; }
 .fox-ear-right, .ear-inlay-right { transform-origin: 30% 90%; }
 .fox-shackle, .shackle-metal { transform-origin: 50% 100%; }
-.hero-fox { animation: insignia-float 8s ease-in-out infinite; }
-.ear-inlay-left { animation: insignia-listen-left 19s ease-in-out infinite; }
-.ear-inlay-right { animation: insignia-listen-right 19s ease-in-out infinite; }
+.hero-fox { animation: insignia-float 5.2s ease-in-out infinite; }
+/* The shadow tightens near the ground, independently of pointer and ear motion. */
+#crest > ellipse[fill="url(#wk-shadow)"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: insignia-shadow 5.2s ease-in-out infinite;
+}
+[data-ambient="active"] .hero-emblem .fox-head {
+  transition: translate 260ms ease-out, rotate 340ms ease-out;
+}
+.ear-inlay-left { animation: insignia-listen-left 13s ease-in-out infinite; }
+.ear-inlay-right { animation: insignia-listen-right 13s ease-in-out infinite; }
 .insignia-orbit {
   transform-origin: 180px 114px;
   animation: insignia-turn 17s ease-in-out infinite alternate;
 }
 .shackle-metal { animation: insignia-settle 16s ease-in-out infinite; }
 @keyframes insignia-float {
-  0%, 100% { transform: translateY(1px); }
-  50% { transform: translateY(-2.2px); }
+  0%, 100% { transform: translateY(2px) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+@keyframes insignia-shadow {
+  0%, 100% { transform: scaleX(.9); opacity: .96; }
+  50% { transform: scaleX(1.12); opacity: .55; }
 }
 @keyframes insignia-listen-left {
   0%, 64%, 71%, 100% { transform: rotate(0); }
-  67% { transform: rotate(-4deg); }
+  67% { transform: rotate(-6deg); }
+  69% { transform: rotate(1.5deg); }
 }
 @keyframes insignia-listen-right {
   0%, 67%, 74%, 100% { transform: rotate(0); }
-  70% { transform: rotate(3deg); }
+  70% { transform: rotate(5deg); }
+  72% { transform: rotate(-1.5deg); }
 }
 @keyframes insignia-turn {
   from { transform: rotate(-6deg); opacity: .63; }
@@ -78,7 +93,7 @@
               radial-gradient(ellipse at 74% 60%, #142f3a, transparent 52%), #0d111b;
 }
 #opening[hidden] { display: none; }
-#opening svg {
+#opening > svg {
   width: min(390px, 72vw, 58vh);
   margin-bottom: 104px;
   overflow: visible;
@@ -120,4 +135,35 @@
 @keyframes glimmer {
   0%, 60%, 100% { opacity: .24; transform: scale(.52); }
   80% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Optical feedback only. Focus, clicks and locking stay synchronous. */
+dialog[open] { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) #toast:not([hidden]) > .ui-icon,
+  :root:not([data-motion="off"]) button[data-copy-feedback="success"]::after {
+    animation: feedback-arrive 330ms cubic-bezier(.22,.74,.27,1);
+  }
+  :root:not([data-motion="off"]) button[data-copy-feedback="error"]::after {
+    animation: feedback-error 260ms ease-in-out;
+  }
+  :root:not([data-motion="off"]) .quick-card-open > :first-child,
+  :root:not([data-motion="off"]) .row-open .service > :first-child {
+    transition: scale 210ms ease-out, rotate 270ms ease-out;
+  }
+  :root:not([data-motion="off"]) .quick-card-open:is(:hover, :focus-visible) > :first-child,
+  :root:not([data-motion="off"]) .row-open:is(:hover, :focus-visible) .service > :first-child {
+    scale: 1.06;
+    rotate: -3deg;
+  }
+}
+@keyframes feedback-arrive {
+  0% { transform: scale(.74) rotate(-12deg); opacity: .68; }
+  57% { transform: scale(1.09) rotate(3deg); opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes feedback-error {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-2px); }
+  66% { transform: translateX(2px); }
 }

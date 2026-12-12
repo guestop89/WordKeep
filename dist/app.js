@@ -1,6 +1,7 @@
+import {applyTheme, themePicker, setupStyleDialog} from './themes.js';
 import {openRestore} from './recovery.js';
 import {openCsvImport, renderTrash, openPasswordChange, moveToTrash, purgeExpiredTrash, resumePendingCsv} from './vault-tools.js';
-import {animateLogin, updateNav, animatePage, animateFavorite, copyFeedback, initAtmosphere} from './interactions.js';
+import {animateLogin, updateNav, animatePage, animateFavorite, copyFeedback, initAtmosphere, replayWelcome} from './interactions.js';
 import {createVault, unlockVault, seal, generatePassword, validateEnvelope} from './crypto.js';
 import {normalizeRecords, auditRecords, getService, safeUrl as safeHttps} from './accounts.js';
 
@@ -25,8 +26,9 @@ let searchLimit = 60, searchIndex = 0, securityLimit = 100, lastRenderedView = n
 let lockReason = '';
 let passwordCounts = new Map(), audit = null, maskVisibleSecret = null;
 let preferences = {motion:true,compact:false};
-try { const p=JSON.parse(localStorage.getItem('wordkeep.ui') || '{}'); preferences={motion:p.motion!==false,compact:p.compact===true,focus:p.focus===true,idle:[1,2,5].includes(p.idle)?p.idle:2}; idleMinutes=preferences.idle; } catch {}
+try { const p=JSON.parse(localStorage.getItem('wordkeep.ui') || '{}'); preferences={theme:p.theme,motion:p.motion!==false,compact:p.compact===true,focus:p.focus===true,idle:[1,2,5].includes(p.idle)?p.idle:2}; idleMinutes=preferences.idle; } catch {}
 function applyPreferences() {
+  applyTheme(preferences.theme);
   document.documentElement.dataset.motion = preferences.motion ? 'on' : 'off';
   document.documentElement.dataset.density = preferences.compact ? 'compact' : 'comfortable';
   document.documentElement.dataset.overview = preferences.focus ? 'hidden' : 'visible';
@@ -566,6 +568,10 @@ function renderSecurity(v) {
   backup.body.append(el('p',null,'Une sauvegarde chiffrée protège vos accès contre une perte des données de l’application. Gardez votre phrase secrète séparément.'),button('Exporter une sauvegarde',exportVault,'secondary','download'));toolbox.append(generator.p,backup.p);v.append(toolbox);
 }
 function savePreferences(){try{localStorage.setItem('wordkeep.ui',JSON.stringify(preferences));}catch{toast('Préférences appliquées pour cette session.');}applyPreferences();}
+function chooseTheme(id) {
+  preferences.theme = id;
+  savePreferences();
+}
 function renderSettings(v) {
   const {p,body}=panel('Votre coffre, à votre rythme');
   const backup=el('div','settings-block');backup.append(el('h3',null,'Sauvegardes chiffrées'),el('p',null,'Vos accès restent sur cet appareil. Exportez une sauvegarde pour les retrouver ailleurs ; elle reste protégée par votre phrase secrète maîtresse.'));
@@ -581,7 +587,9 @@ function renderSettings(v) {
   for(const n of [1,2,5]){const o=el('option',null,n+' minute'+(n>1?'s':''));o.value=n;select.append(o);}select.value=idleMinutes;select.onchange=()=>{idleMinutes=Number(select.value);preferences.idle=idleMinutes;savePreferences();lastActivity=Date.now();};
   const idleLabel=el('label',null,'Délai d’inactivité');idleLabel.htmlFor=select.id;
   auto.append(el('h3',null,'Verrouillage automatique'),el('p',null,'Le coffre se verrouille lorsque vous quittez la fenêtre, ouvrez un site ou atteignez le délai d’inactivité.'),idleLabel,select);
-  const comfort=el('div','settings-block');comfort.append(el('h3',null,'Confort visuel'),el('p',null,'Un thème sombre et des mouvements discrets. Le réglage de réduction des animations de votre système reste prioritaire.'));
+  const appearance = el('div','settings-block');
+  appearance.append(el('h3',null,'Style de WordKeep'), themePicker(chooseTheme));
+  const comfort=el('div','settings-block');comfort.append(el('h3',null,'Confort visuel'),el('p',null,'Le réglage de réduction des animations de votre système reste prioritaire.'));
   const choices=el('div','check-grid');for(const [name,text] of [['motion','Activer les animations'],['compact','Liste compacte']]){const l=el('label'),input=el('input');input.type='checkbox';input.checked=preferences[name];input.onchange=()=>{preferences[name]=input.checked;savePreferences();};l.append(input,el('span',null,text));choices.append(l);}comfort.append(choices);
   const shortcuts=el('div','settings-block');shortcuts.append(el('h3',null,'Quelques raccourcis, beaucoup de temps gagné'));
   for(const [keys,action] of [['Ctrl / ⌘ + K','Rechercher dans tous les comptes'],['Ctrl / ⌘ + N','Ajouter un compte'],['Ctrl / ⌘ + Maj + L','Verrouiller le coffre'],['/','Rechercher dans la catégorie']]){const row=el('div','shortcut-row');row.append(el('kbd','kbd',keys),el('span',null,action));shortcuts.append(row);}
@@ -617,9 +625,12 @@ function renderSettings(v) {
       fields.forEach(input => {input.readOnly = false; input.value = '';});
     }
   };
-  body.append(backup,auto,comfort,shortcuts,change);v.append(p,tip('Votre vie privée reste au centre','Les noms, emails, mots de passe, notes, favoris et déclarations de 2FA sont chiffrés ensemble. Seuls les réglages d’affichage sont enregistrés séparément. Une application ou un appareil compromis peut exposer un coffre ouvert. WordKeep reste une ALPHA sans audit indépendant.'));
+  body.append(appearance,comfort,backup,auto,shortcuts,change);v.append(p,tip('Votre vie privée reste au centre','Les noms, emails, mots de passe, notes, favoris et déclarations de 2FA sont chiffrés ensemble. Seuls les réglages d’affichage sont enregistrés séparément. Une application ou un appareil compromis peut exposer un coffre ouvert. WordKeep reste une ALPHA sans audit indépendant.'));
 }
 labels.trash='Corbeille'; descriptions.trash='Récupérez un accès supprimé ou effacez-le définitivement.';
 const trashNav=button('Corbeille',()=>{},'', 'trash');trashNav.dataset.view='trash';$('nav').append(trashNav);
 setupGate();
+setupStyleDialog(chooseTheme, () => {
+  if (!busy && !key) replayWelcome();
+});
 initAtmosphere();

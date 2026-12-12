@@ -1,3 +1,22 @@
+# WordKeep 0.5.0-alpha.1
+
+## Six styles illustrés
+
+Choisissez **Style** dès l’écran de connexion ou **Style de WordKeep** dans **Réglages & sauvegardes**. La sélection est immédiate et conservée sur cet appareil. Le coffre chiffré garde son format.
+
+- **Dunes cuivrées** associe un soleil couchant et des dunes. C’est le style par défaut.
+- **Rose sakura** place le renard entre deux cerisiers en fleurs.
+- **Graphite** dessine des lignes Art déco sur un fond presque noir.
+- **Bleu abyssal** mêle des vagues indigo et des reflets de lune.
+- **Forêt de jade** déploie des crêtes enneigées et des sapins dans la brume.
+- **Nébuleuse** présente des planètes à anneaux et des constellations.
+
+## Animations
+
+L’emblème réagit à la souris dans son cadre et salue au clic. Le choix de style s’étend à l’ouverture, que vous pouvez rejouer depuis la galerie. La navigation, les favoris, les copies et les filtres donnent de courts retours visuels. Les préférences de réduction des mouvements du système restent prioritaires.
+
+Version alpha sans audit indépendant.
+
 # WordKeep 0.4.0-alpha.1
 
 ## Interface

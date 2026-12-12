@@ -1,14 +1,15 @@
 <p align="center"><img src="assets/icon.png" width="100" alt="Renard et cadenas WordKeep"></p>
 <h1 align="center">WordKeep · ALPHA</h1>
-<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.4.0-alpha.1</p>
+<p align="center">Votre vie numérique, bien gardée.<br>Par <a href="https://github.com/guestop89">@guestop89</a> · Version 0.5.0-alpha.1</p>
 
-Un gestionnaire de mots de passe pour ordinateur, en français, avec un thème sombre, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
+Un gestionnaire de mots de passe pour ordinateur, en français, avec six styles sombres, un coffre chiffré local et des accès rapides. **Version expérimentale sans audit indépendant.** Testez avec des données fictives avant tout usage réel et conservez des sauvegardes chiffrées.
 
 ![Le nouveau coffre sombre WordKeep — données fictives](docs/images/coffre.jpg)
 
 ## Une mise à jour pensée pour le quotidien
 
-- Entrée animée, renard lumineux et palette bleu nuit, cuivre, lilas et menthe. Un clic ou une touche permet de passer l’animation.
+- Six styles illustrés, accessibles dès la connexion via **Style**, ou dans **Réglages & sauvegardes**. Le choix reste sur cet appareil.
+- Le renard suit les mouvements dans son emblème et salue au clic. Choisissez **Revoir l’ouverture** dans la galerie de connexion pour rejouer l’animation. Un clic ou une touche permet de la passer.
 - Vue concentrée, aide clavier, indicateur Verr. Maj et retours de chargement.
 
 
@@ -20,12 +21,12 @@ Un gestionnaire de mots de passe pour ordinateur, en français, avec un thème s
 - Logos intégrés pour 18 services courants, avec initiale pour les autres sites. Aucune requête vers un fournisseur de favicons.
 - Favoris et accès prioritaires, copie d’identifiant et de mot de passe, ouverture du site dans le navigateur système.
 - Recherche instantanée dans une catégorie ou dans tout le coffre avec **Ctrl / ⌘ + K**.
-- Interface sombre, mouvements brefs, flou de transition, liste compacte et option de réduction des animations.
+- Liste compacte et option de réduction des animations.
 - Bilan sécurité : secrets courts, réutilisations, 2FA à renseigner et adresses de sites manquantes, avec actions directes.
 - Générateur cryptographique, sauvegardes chiffrées, restauration et changement de phrase secrète maîtresse.
 - Filigrane **@guestop89** dans l’application, y compris les fenêtres de détail.
 
-![Bilan local de sécurité](docs/images/securite.jpg)
+![Galerie des six styles illustrés](docs/images/styles.jpg)
 
 ## Installation
 
@@ -36,15 +37,15 @@ Téléchargez les fichiers depuis les [préversions GitHub](https://github.com/g
 L’installateur `.run` inclut le moteur Electron et ajoute WordKeep ALPHA au menu des applications, sans droits administrateur :
 
 ```bash
-chmod +x WordKeep-0.4.0-alpha.1-linux-x64-installer.run
-./WordKeep-0.4.0-alpha.1-linux-x64-installer.run
+chmod +x WordKeep-0.5.0-alpha.1-linux-x64-installer.run
+./WordKeep-0.5.0-alpha.1-linux-x64-installer.run
 ```
 
 Une AppImage est également proposée. Son lancement direct nécessite FUSE 2 ; privilégiez l’installateur `.run` lorsque FUSE 2 est absent.
 
 ### Windows x64
 
-Utilisez l’installateur `WordKeep-0.4.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
+Utilisez l’installateur `WordKeep-0.5.0-alpha.1-x64-Setup.exe`. Les paquets sont expérimentaux et ne sont pas signés.
 
 ### Mise à jour depuis 0.1
 
